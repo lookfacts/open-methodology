@@ -1,0 +1,42 @@
+name: Propose a change to a rule
+description: You think a rule should be different, or a rule is missing.
+title: "Proposal: "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: Everything you write here is public. Please do not include information about your own health.
+  - type: input
+    id: rule
+    attributes:
+      label: Which rule?
+      description: The section of METHODOLOGY.md, or "new rule".
+      placeholder: "Section 8, imprecision"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong with it today?
+      description: An example with numbers helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should it say instead?
+      description: As exact as you can. Rough ideas are welcome too.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Sources
+      description: What do Cochrane, GRADE, IQWiG, NICE or published studies say? Links and dates, please. Describe them in your own words.
+  - type: textarea
+    id: interests
+    attributes:
+      label: Your interests
+      description: Do you work for, own or get money from a company or clinic that this change could affect? If not, write "none".
+    validations:
+      required: true

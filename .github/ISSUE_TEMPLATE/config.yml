@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A wrong number or grade on lookfacts.com
+    url: https://lookfacts.com/corrections/
+    about: This repository is about the rules. Errors on the website are reported here.

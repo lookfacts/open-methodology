@@ -1,0 +1,21 @@
+name: Question or error in the rules
+description: Something is unclear, contradicts itself, or a link does not work.
+title: "Question: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: Everything you write here is public. We cannot answer questions about your own health or treatment.
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: The section of METHODOLOGY.md or the name of the file.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is unclear or wrong?
+    validations:
+      required: true

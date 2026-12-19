@@ -1,0 +1,44 @@
+# How to propose a change
+
+Anyone may propose a change to the rules: researchers, doctors, patients, manufacturers, critics.
+
+## What makes a good proposal
+
+1. **The rule.** Which section, and what it says today.
+2. **The problem.** What goes wrong with it. An example with numbers helps most.
+3. **Your version.** The new wording, as exact as you can make it. Code has to be able to apply it.
+4. **The source.** What Cochrane, GRADE, IQWiG, NICE or a published study says, with a link and a date.
+5. **Your interests.** Do you work for, own or get money from a company or clinic that the change could affect? You may still propose it. We only ask you to say so.
+
+Small things, such as a typo or a dead link, need none of this.
+
+## How we decide
+
+- **By source and test, not by votes.** We compare what the main institutions say today and try the change on our own data.
+- **One rule for everything.** A rule holds for every treatment and every concern. We do not accept a rule made to raise or lower one grade.
+- **We say what it changes.** If a proposal would change grades, we write which ones before we accept it.
+- **In public.** An accepted change gets an entry in ["How these rules developed"](METHODOLOGY.md#how-these-rules-developed) with the sources we compared and what we turned down. If we say no, we give the reason in the discussion, and the discussion stays open to read.
+- **The final decision is ours.** LookFacts answers for its grades, so LookFacts decides.
+
+## What is not up for change
+
+- Nobody can pay for a change.
+- A language model never sets a grade.
+- Every grade has its sources.
+
+## Please do not post here
+
+- **Your own health information.** Everything here is public.
+- **Questions about your own treatment.** We cannot answer them. Please ask a doctor.
+- **Reviews of doctors, clinics or products.**
+- **Text, tables or figures copied from papers.** Link to the paper and describe it in your own words.
+
+Please be polite and argue about the rule, not the person. We may hide or remove posts that break these points.
+
+## An error on the website?
+
+If a number or a grade on lookfacts.com is wrong, and not the rule behind it, see [Corrections](https://lookfacts.com/corrections/).
+
+## Licence of your contribution
+
+By proposing a change you agree that your text is published under [CC BY 4.0](LICENSE), like the rest of this repository, and you confirm that you have the right to share it.
