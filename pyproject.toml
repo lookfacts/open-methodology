@@ -1,0 +1,12 @@
+[project]
+name = "lookfacts-formula"
+version = "0.22"
+description = "The LookFacts formula: from the numbers in single studies to a grade"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE-CODE"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

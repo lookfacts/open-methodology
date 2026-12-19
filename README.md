@@ -4,7 +4,7 @@ The rules behind every grade on [lookfacts.com](https://lookfacts.com). Read the
 
 LookFacts grades the research on aesthetic treatments from A to D. Fixed rules turn the evidence into a letter, so the same data always gives the same grade. A grade says **how sure we can be of the answer**. It does not say how well a treatment works, and it is not medical advice.
 
-**[Read all the rules](METHODOLOGY.md)** · **[Propose a change](../../issues/new/choose)** · **[How proposals are decided](CONTRIBUTING.md)**
+**[Read all the rules](METHODOLOGY.md)** · **[See the formula as code](lookfacts_formula.py)** · **[Propose a change](../../issues/new/choose)** · **[How proposals are decided](CONTRIBUTING.md)**
 
 ## The formula
 
@@ -91,6 +91,22 @@ Nobody can be assigned by lot to smoke or to have low iron. For questions such a
 
 Points are added only if none of the five checks took one off. A link is not proof of cause. See [section 8b](METHODOLOGY.md#8b-linked-factors-the-rules).
 
+## The formula as code
+
+[lookfacts_formula.py](lookfacts_formula.py) holds all the calculations, from the numbers in single studies to the letter. Every grade on lookfacts.com is calculated with this file. It is plain Python and needs nothing else installed. The example above looks like this:
+
+```python
+from lookfacts_formula import *
+
+error = error_of_difference(20, 60, 20, 60)  # people differ by 20 hairs, 60 in each group
+result = pool([standardized(gain, error, spread=20) for gain in (9, 12, 8, 11, 10)])  # five trials
+
+off = risk_of_bias(doubtful=0.7) + inconsistency(0) + indirectness(0) + imprecision(600, result) + reporting_bias(False)
+grade(off), direction([result])  # ('C', 'benefit')
+```
+
+How we choose the numbers from a paper is not part of the code. The rules for that are in [METHODOLOGY.md](METHODOLOGY.md). `python -m pytest` runs the [tests](test_formula.py).
+
 ## Where the rules come from
 
 We did not invent a new system. The rules follow Core GRADE, the Cochrane Handbook, RoB 2, AMSTAR 2 and CINeMA. What is ours are fixed thresholds in the places where those tools leave the decision to experts. [METHODOLOGY.md](METHODOLOGY.md) lists every place where we differ and why. None of these organisations has endorsed LookFacts.
@@ -109,8 +125,8 @@ Not sure where to start? We list what we have not solved yet under [Open questio
 
 ## Licence
 
-The text in this repository is under [CC BY 4.0](LICENSE). You may copy, change and use it, also commercially, if you credit "LookFacts, lookfacts.com", link to the licence and say what you changed.
+The text in this repository is under [CC BY 4.0](LICENSE). You may copy, change and use it, also commercially, if you credit "LookFacts, lookfacts.com", link to the licence and say what you changed. The code (the `.py` files) is under the [MIT licence](LICENSE-CODE).
 
-The licence does not cover the LookFacts name and logo, or the grades, summaries and database on lookfacts.com. If you use changed rules, please do not call the result a LookFacts grade.
+The licences do not cover the LookFacts name and logo, or the grades, summaries and database on lookfacts.com. If you use changed rules, please do not call the result a LookFacts grade.
 
 LookFacts is run by U2Camp Sp. z o.o. ([details](https://lookfacts.com/terms/)).
