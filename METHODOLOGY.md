@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.25, draft, 19 December 2026.**
+**Version 0.26, draft, 20 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -201,9 +201,10 @@ For each factor we answer two questions:
   - **Who wrote it:** some files contain a summary written by the maker for the agency. We use its numbers, say who wrote it, and note where the agency disagreed.
 - **Results in the trial register:** when a trial has posted its results on ClinicalTrials.gov, they are read together with the paper or the agency file. They show the planned main outcome and often the numbers that the paper leaves out.
 - **Papers that PubMed does not have:** we look for them in the reference lists of guidelines and reviews. They are screened and read like any other, with an abstract from the publisher (Crossref) if no free copy exists.
+- **Trials published as letters:** PubMed has no abstract for them, so a search for words like "randomized" misses them. We therefore also look at every paper without an abstract that names one of our treatments, judge it from the title, and read it if a free copy exists.
 - **Queries:** saved with the date they were frozen, so that every search can be repeated.
 - **Studies included:**
-  - Randomized controlled trials, including split-body (one side of the face, body or scalp against the other) and crossover designs, with an English abstract.
+  - Randomized controlled trials, including split-body (one side of the face, body or scalp against the other) and crossover designs, with an English abstract or a text that we can read.
   - Systematic reviews and meta-analyses.
   - For linked factors only: case-control, cohort, cross-sectional and Mendelian randomization studies. The factor may be a side topic, as long as the study compares it between people with and without the concern or includes it in an analysis of the concern.
 - **Population for linked factors:** broader than for treatments, and named on the card. For hair loss it covers all non-scarring hair loss, including sudden shedding. It excludes alopecia areata, scarring alopecias and hair loss from chemotherapy.
@@ -221,7 +222,7 @@ For each factor we answer two questions:
   - Each pass answers include, exclude or "unclear fit" (section 2b).
   - If the two passes differ, a third pass reads the same text and both answers, then decides.
 - **Checks on exclusions:** the same full-text reading covers a random 10% of agreed exclusions. If that sample turns up a wrongly excluded eligible study, every exclusion with the same reason is read again.
-- **Human check:** no person screens records one by one. Before a page leaves draft, a person compares the numbers behind every grade with the source. No page has passed this check yet.
+- **Human check:** no person screens records one by one. Before a page leaves draft, a person will compare the numbers behind every grade with the source. No page has passed this check yet.
 - **Limits:** all passes use the same model, so they are not fully independent. Reading the full text and checking a sample of exclusions make up for part of that.
 - **Records kept:** every AI answer is stored with the model name and date. A person's decision is never overwritten by a later AI run.
 - **Generous by design:** when the abstract does not allow a decision, the record goes on to full text. Missing an eligible study costs more than reading an extra one.
@@ -250,7 +251,7 @@ Where we disagree, the page says so and explains why, usually because newer tria
    Old agency reviews are scans. A computer turns them into text, and the reader checks every number on the picture of the page.
    If an interval is printed for another level than 95%, for example 98.33% because several doses were tested, we record the level and convert it.
 3. Code compares the passes fact by fact and searches the source text for every number and quoted passage. Where the passes differ, a third pass reads the source and proposes the answer. The points of disagreement, and any number the code could not find in the source, are stored with the study. In studies of linked factors, the readers also mark results whose printed numbers cannot all be right, for example a total outside its own subgroups. Such a result does not count before a person has looked at it.
-4. A person checks every number that feeds a grade against the source, starting with those points. Until then the grade is a draft.
+4. A person will check every number that feeds a grade against the source, starting with those points. Until then the grade is a draft.
 5. The language model only reads. Differences between groups, pooled results, AMSTAR 2 ratings, overall risk of bias and grades are calculated by code.
 6. We record:
    - Study design and number randomized
@@ -377,7 +378,7 @@ We do not add up points into a "quality score" per study.
   - **In plain numbers:** the page also shows how many more people out of 100 improved. For the pooled result we start from the middle one of the shares that improved without the treatment.
   - **When we wrote this:** the risk ratio and the number of people needed stood here before we read any study that needs them. The details above were added on 19 December 2026, after the papers on double chin and under-eye bags had been read.
 - **A difference printed only as an interval:** some papers print the average of each group and the interval of the difference, but not the difference itself. Then the averages give the difference and the interval gives only its error. If the averages are missing too, we take the middle of the interval.
-- **Split-body trials:** each person counts once, although both sides are measured.
+- **Split-body trials:** each person counts once, although both sides are measured. If the trial had further groups, only the people who had the two sides we compare count.
 - **Different results at different places on the body:** if a trial measures two places, finds a difference at only one, and gives no usable numbers for the other, we do not use the number it prints. The trial counts as one that reports different results in words.
 - **Numbers for several places on the body:** we average them. They come from the same people, so the interval of the average is as wide as the average interval, not narrower.
 - **Separate results for men and women** count only for the matching cause. If one of the compared groups has no men at all, the trial says nothing about men, and the other way round.
@@ -568,13 +569,24 @@ This follows Core GRADE for studies without randomization.
 
 - **Where we use it:** a language model helps search, screen and extract data, and drafts most of the text on the site.
 - **What it never does:** set a grade. Grades are calculated by the rules in section 8.
-- **Human check:** before a page leaves draft, a person compares the numbers behind every grade with the source.
+- **Human check:** before a page leaves draft, a person will compare the numbers behind every grade with the source.
 
 ## How these rules developed
 
 When a rule decides a result, we do not settle it by habit. We look up how the main institutions handle the same problem today, compare their answers, test the options on numbers, and write down what we chose and what we turned down. Often the answer is that nothing changes, and we write that down too. Every three months we check whether the sources have changed. The newest question stands first.
 
 The dates are those of the sources. The site opened on 16 December 2026. Everything up to version 0.17 was settled before that. Later changes carry their own date in the change log.
+
+### What about trials published as letters?
+
+Journals print short trials as letters to the editor. PubMed has no abstract for a letter, only a title. Our search looked for words such as "randomized" or "placebo", so it missed several trials that reviews cite.
+
+- `Mar 2025` **[Cochrane Handbook, chapter 4](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04)**: do not exclude letters, because they may contain important additional information (4.4.5). For PubMed it recommends a tested filter for randomized trials (4.4.7). We found nothing there about records without an abstract.
+
+- `Our test` Papers without an abstract that name one of our treatments, in five concerns: 511, of which 459 were new to us.
+- `What we chose` A second search without any word for the design. Two readings of the title, then the text if a free copy exists. Nothing is graded from a title.
+- `Turned down` Leaving it at the reference lists of reviews. They name only the letters that somebody else found. Counting a letter that we cannot read as a trial: the title rarely says how the groups were made.
+- `Effect` Of the 459, ten report a study that fits, 375 do not, and for 74 the title does not settle it. Only two of the ten have a free copy. No grade has changed.
 
 ### How do we count people who improved?
 
