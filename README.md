@@ -29,7 +29,7 @@ This table is a summary. The exact wording, the limits for yes/no outcomes and t
 | 4 | **A · Strong** | We are very confident in the result. |
 | 3 | **B · Moderate** | The result is probably right. The size of the effect may still change. |
 | 2 | **C · Limited** | The result may be right. New research could well change it. |
-| 1 | **D · Very weak** | We have very little confidence in the result. |
+| 1 | **D · Uncertain** | We have very little confidence in the result. |
 | none | **No RCTs** | No randomized trial has compared it with placebo, a sham procedure or no treatment, or added it to another treatment. |
 
 A person may override a grade only with a written reason, published next to the grade with their name.
@@ -50,11 +50,11 @@ flowchart TD
     X -- 4 --> GA["A · Strong"]
     X -- 3 --> GB["B · Moderate"]
     X -- 2 --> GC["C · Limited"]
-    X -- "1 or less" --> GD["D · Very weak"]
+    X -- "1 or less" --> GD["D · Uncertain"]
     classDef a fill:#0B4F4A,color:#fff,stroke:#0B4F4A
     classDef b fill:#0F766E,color:#fff,stroke:#0F766E
     classDef c fill:#A16207,color:#fff,stroke:#A16207
-    classDef d fill:#C2410C,color:#fff,stroke:#C2410C
+    classDef d fill:#F2C94C,color:#14213D,stroke:#F2C94C
     classDef n fill:#4B5563,color:#fff,stroke:#4B5563
     class GA a
     class GB b

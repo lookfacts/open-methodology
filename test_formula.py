@@ -149,6 +149,30 @@ def test_a_strong_link_needs_the_whole_interval(low, high, points):
     assert formula.large_association(low, high) == points
 
 
+def test_a_table_is_used_only_after_a_check():
+    assert formula.table_is_good_enough(checked=26, wrong=6)
+    assert formula.table_is_good_enough(checked=12, wrong=4)
+    assert not formula.table_is_good_enough(checked=12, wrong=5)
+    assert not formula.table_is_good_enough(checked=9, wrong=0)
+
+
+@pytest.mark.parametrize(("off", "off_without", "letter"), [
+    (2, 3, "C"),  # D becomes C
+    (1, 3, "C"), (0, 4, "C"),  # never more than C
+    (0, 1, "B"),  # a B without these numbers stays B
+    (0, 0, "A"),
+    (3, 2, "D"),  # they may lower a grade
+])
+def test_numbers_from_a_table_never_lift_a_grade_above_c(off, off_without, letter):
+    assert formula.grade(off + formula.second_hand(off, off_without)) == letter
+
+
+def test_numbers_from_a_table_count_only_if_every_check_agrees():
+    assert formula.second_hand_holds([("C", "benefit")] * 3)
+    assert not formula.second_hand_holds([("C", "benefit"), ("D", "benefit")])
+    assert not formula.second_hand_holds([("C", "benefit"), ("C", "possible_benefit")])
+
+
 # 5. Grade
 
 
