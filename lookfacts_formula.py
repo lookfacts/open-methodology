@@ -39,8 +39,25 @@ RELEVANT = 0.2  # standard deviations; a smaller difference hardly matters
 IMPORTANT = 0.5  # standard deviations
 MOST = 0.5  # more than this share of the people
 SUBSTANTIAL = 0.25  # at least this share of the people contradicts the overall result
+ENOUGH_EVENTS = 300  # for a yes/no outcome: people who had the result we count, in both groups together
+FAR_TOO_FEW_EVENTS = 90  # 30% of that
+RELEVANT_RATIO = 1 / 0.9  # risk ratio; what RELEVANT is for averages
+IMPORTANT_RATIO = 1.25  # risk ratio; 0.8 is the same the other way round
 BEYOND_CHANCE = 50  # I², in percent
 ENOUGH_STUDIES = 10  # for the test of small studies
+
+
+class Limits(NamedTuple):
+    """The limits for one kind of outcome, in the unit in which its results are pooled."""
+
+    relevant: float
+    important: float
+    enough: float
+    far_too_few: float
+
+
+AVERAGES = Limits(RELEVANT, IMPORTANT, ENOUGH_PEOPLE, FAR_TOO_FEW)  # standard deviations, and people
+YES_NO = Limits(log(RELEVANT_RATIO), log(IMPORTANT_RATIO), ENOUGH_EVENTS, FAR_TOO_FEW_EVENTS)  # logarithm of the risk ratio, and events
 
 # What we assume when a paper does not say it, and what else we try. A benefit must hold with every one of these.
 CORRELATION, OTHER_CORRELATIONS = 0.5, (0.4, 0.8)  # between the start and the end
@@ -126,6 +143,29 @@ def log_odds_ratio(yes1: float, no1: float, yes2: float, no2: float) -> Result:
         cells = [x + 0.5 for x in cells]
     a, b, c, d = cells
     return Result(log(a * d / b / c), sqrt(1 / a + 1 / b + 1 / c + 1 / d))
+
+
+def log_risk_ratio(yes1: float, n1: float, yes2: float, n2: float) -> Result | None:
+    """For a yes/no outcome, such as the share of people who improved: how many had it in each group, as a logarithm. If
+    nobody had it in one group, or everybody in both, half a person is added everywhere. If nobody had it in either group,
+    the trial does not tell which one does better: None. Cochrane Handbook 10.4.4."""
+    if yes1 == yes2 == 0:
+        return None
+    if min(yes1, yes2) == 0 or (yes1 == n1 and yes2 == n2):
+        yes1, n1, yes2, n2 = yes1 + 0.5, n1 + 1, yes2 + 0.5, n2 + 1
+    return Result(log(yes1 / n1 / (yes2 / n2)), sqrt(1 / yes1 - 1 / n1 + 1 / yes2 - 1 / n2))
+
+
+def difference_in_shares(yes1: float, n1: float, yes2: float, n2: float) -> Result:
+    """The same as a difference, 0.2 for 20 more people out of 100. Only to show one trial: shares are pooled as ratios."""
+    p1, p2 = yes1 / n1, yes2 / n2
+    return Result(p1 - p2, sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2))
+
+
+def more_in_100(log_ratio: float, share: float) -> float:
+    """How many more people out of 100 have the result, if without the treatment this share of them has it. Never more than
+    everybody. Cochrane Handbook 15.4.4."""
+    return 100 * (min(1, share * exp(log_ratio)) - share)
 
 
 def odds_in_spreads(log_odds: Result) -> Result:
@@ -289,20 +329,21 @@ def indirectness(problems: int) -> int:
     return min(2, problems)
 
 
-def too_few(people: float) -> int:
-    return 2 if people < FAR_TOO_FEW else int(people < ENOUGH_PEOPLE)
+def too_few(people: float, limits: Limits = AVERAGES) -> int:
+    """For a yes/no outcome count the people who had the result, not everybody: without them a large trial tells little."""
+    return 2 if people < limits.far_too_few else int(people < limits.enough)
 
 
-def too_wide(pooled: Pooled | None) -> int:
+def too_wide(pooled: Pooled | None, limits: Limits = AVERAGES) -> int:
     """The interval includes "no effect", or even both an important benefit and an important harm."""
     if pooled is None or pooled.sure:
         return 0
-    return 2 if pooled.ci_low <= -IMPORTANT and pooled.ci_high >= IMPORTANT else 1
+    return 2 if pooled.ci_low <= -limits.important and pooled.ci_high >= limits.important else 1
 
 
-def imprecision(people: float, pooled: Pooled | None) -> int:
+def imprecision(people: float, pooled: Pooled | None, limits: Limits = AVERAGES) -> int:
     """Were there enough people?"""
-    return max(too_few(people), too_wide(pooled))
+    return max(too_few(people, limits), too_wide(pooled, limits))
 
 
 def reporting_bias(*signs: bool) -> int:
@@ -345,13 +386,13 @@ def holds(tries: list[Pooled]) -> bool:
     return all(p.ci_low > 0 for p in tries) or all(p.ci_high < 0 for p in tries)
 
 
-def direction(tries: list[Pooled], contradicting: float = 0) -> str:
+def direction(tries: list[Pooled], contradicting: float = 0, limits: Limits = AVERAGES) -> str:
     """What the trials found. tries: the result, then the same with every other assumption."""
     if inconsistency(contradicting):
         return "mixed"
     if holds(tries):
         return "benefit" if tries[0].side > 0 else "harm"
-    return "possible_benefit" if all(p.value >= RELEVANT for p in tries) else "no_clear_benefit"
+    return "possible_benefit" if all(p.value >= limits.relevant for p in tries) else "no_clear_benefit"
 
 
 def link_direction(pooled: Pooled, contradicting: float = 0) -> str:
