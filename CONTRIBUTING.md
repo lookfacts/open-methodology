@@ -19,6 +19,7 @@ Small things, such as a typo or a dead link, need none of this.
 - **Words and code together.** A new rule or limit has to stand in both [METHODOLOGY.md](METHODOLOGY.md) and [lookfacts_formula.py](lookfacts_formula.py). You may send only one of them, we add the other.
 - **We say what it changes.** If a proposal would change grades, we write which ones before we accept it.
 - **In public.** An accepted change gets an entry in ["How these rules developed"](METHODOLOGY.md#how-these-rules-developed) with the sources we compared and what we turned down. If we say no, we give the reason in the discussion, and the discussion stays open to read.
+- **The same goes for us:** every change we make to the calculation is opened here as a pull request.
 - **The final decision is ours.** LookFacts answers for its grades, so LookFacts decides.
 
 ## What is not up for change
