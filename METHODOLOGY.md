@@ -1,6 +1,6 @@
-# How we grade evidence
+# Open Methodology: how we grade evidence
 
-**Version 0.22, draft, 16 December 2026.**
+**Version 0.24, draft, 19 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -49,7 +49,7 @@ A grade says **how sure we can be of the answer**.
 | **A · Strong** | High | We are very confident in the result. | "It helps." |
 | **B · Moderate** | Moderate | The result is probably right. The size of the effect may still change. | "It probably helps." |
 | **C · Limited** | Low | The result may be right. New research could well change it. | "It may help." |
-| **D · Very weak** | Very low | We have very little confidence in the result. | "We cannot tell yet." |
+| **D · Uncertain** | Very low | We have very little confidence in the result. | "We cannot tell yet." |
 | **No RCTs** | Not rated | No randomized controlled trial in people with this concern has compared it with placebo, a sham procedure or no treatment, or added it to another treatment. | "Nobody has tested it properly." |
 
 A grade answers the question "is there an effect?", not "is the effect large enough to matter?". Core GRADE calls this rating against the null. We chose it because we know of no study that measured the smallest change in hair count people notice, and we expect the same for many other concerns. A grade therefore never says that the effect is large.
@@ -64,6 +64,7 @@ Each grade comes with a direction:
 - **May help, not certain**: the trials together favour the treatment by at least 0.2 standard deviations, but the interval includes "no effect", or it no longer excludes it when we try other values for what we had to assume (section 8).
 - **No clear benefit**: the interval includes "no effect", and the trials together do not favour the treatment by even that much.
 - **Harm**: the treatment did worse than the control.
+- With grade D, the words for a benefit or a harm also say "but not certain".
 - **Mixed**, on the page "Trials contradict each other": trials with at least a quarter of the patients found something else than the overall result. This is the same test that costs a point for inconsistency (section 8), so the word and the point always go together. Trials that all favour the treatment never contradict each other, however unsure the size is.
 
 A treatment with grade A and "no clear benefit" is one we are fairly sure **does not work**. The ranking never puts it above a treatment with evidence of benefit.
@@ -199,6 +200,7 @@ For each factor we answer two questions:
   - **Which agencies:** not only the FDA. For every treatment we also look for files from Europe and Japan, in any language. So far we use files from the United States, Germany and Japan.
   - **Who wrote it:** some files contain a summary written by the maker for the agency. We use its numbers, say who wrote it, and note where the agency disagreed.
 - **Results in the trial register:** when a trial has posted its results on ClinicalTrials.gov, they are read together with the paper or the agency file. They show the planned main outcome and often the numbers that the paper leaves out.
+- **Papers that PubMed does not have:** we look for them in the reference lists of guidelines and reviews. They are screened and read like any other, with an abstract from the publisher (Crossref) if no free copy exists.
 - **Queries:** saved with the date they were frozen, so that every search can be repeated.
 - **Studies included:**
   - Randomized controlled trials, including split-body (one side of the face, body or scalp against the other) and crossover designs, with an English abstract.
@@ -236,7 +238,7 @@ Some treatments have been studied in hundreds of trials and summarized in good s
 5. If no review qualifies, we extract the trials ourselves.
 
 **Cross-check against clinical guidelines.** After grading, we compare our grades with published guidelines, named on the card. For hair loss:
-- European Dermatology Forum S3 guideline, 2017 update. Its stated validity ended in June 2020, so it is a cross-check only.
+- European Dermatology Forum S3 guideline, 2017 update. Its stated validity ended in June 2020, so its ratings are a cross-check only. Its tables also print numbers of single trials. Some of them may count (section 6).
 - Japanese Dermatological Association guideline, 2017.
 
 Where we disagree, the page says so and explains why, usually because newer trials exist.
@@ -263,6 +265,20 @@ Where we disagree, the page says so and explains why, usually because newer tria
    - For studies of linked factors, instead of groups and treatments: how people were chosen, who the people without the concern were, every result that compares them, and how each known difference was handled (section 8b). Each study is read once for all factors on the card, not only for the one in its title. Results that show no link are recorded in the same way.
    - A short summary in our own words: two or three sentences on who was studied, what was compared and what came out. It never repeats the authors' wording, and every result in it must also be in the extracted data. If we read only the abstract, the page says so next to the summary.
 7. We publish facts in our own words with a link to each study. We do not republish abstracts, tables or figures.
+
+### Numbers from a guideline
+
+Sometimes we can read only the abstract of a trial, and it prints no usable numbers. Then we may take them from the table of a guideline or systematic review whose authors had the paper. We take only results of single trials, never pooled results or ratings.
+
+- **The table:** two people read every paper independently, and the table gives the groups, the time, the measure and the unit for each trial. We first check it against at least 10 trials whose numbers we have from elsewhere, and publish how many were right. If more than a third are wrong, we do not use the table.
+- **Each row:** it must be the right paper, with the same year, people and treatment. It must not contradict the abstract or repeat the numbers of another row, and it must state the area counted. If one of these fails, the row is not used. Every row is copied twice, independently, from the picture of the page.
+- **What goes first:** anything that the paper, its abstract, the trial register or a medicines agency prints. This holds for p values too, and for the number of people.
+- **All or none:** we take every row that fits the question, not only those that show a benefit.
+- **The check:** the letter and the words must stay the same without any one of these trials, with all their differences cut in half, and with our common spread instead of the p values from the table. Otherwise we show the result without them.
+- **The limit:** these numbers can never lift a grade above C. Risk of bias stays "unclear".
+- **On the page:** the trial says which guideline its numbers come from. As soon as we can read the paper, its own numbers replace them.
+
+**The one table we use so far** is in the European guideline on pattern hair loss from 2017. We could check 26 of its trials: 20 were right and 6 were wrong.
 
 ## 7. Judging a single study
 
@@ -549,6 +565,34 @@ This follows Core GRADE for studies without randomization.
 When a rule decides a result, we do not settle it by habit. We look up how the main institutions handle the same problem today, compare their answers, test the options on numbers, and write down what we chose and what we turned down. Often the answer is that nothing changes, and we write that down too. Every three months we check whether the sources have changed. The newest question stands first.
 
 The dates are those of the sources. The site opened on 16 December 2026. Everything up to version 0.17 was settled before that. Later changes carry their own date in the change log.
+
+### May we take numbers from somebody else's table?
+
+The abstracts of four trials from 1988, with 934 men, say that minoxidil solution grew more hair than placebo. They print no usable numbers, and the papers cost money. PubMed does not have these trials, so we found them late, in the reference list of the European guideline of 2017. Without numbers they could count as words only. The authors of the guideline had the papers and printed the numbers of each trial in a table.
+
+- `Aug 2023` **[Cochrane Handbook, chapter V](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-v)**: in an overview of reviews, the numbers come from the reviews, and authors go back to the papers if something is missing. In an ordinary review they read the papers.
+- `Jun 2014` **[AHRQ, review centers in the United States](https://pmc.ncbi.nlm.nih.gov/articles/PMC4066698/)**: numbers from a good earlier review may be used. Some should be checked, but there is no agreement on how many.
+- `Dec 2026` **[NICE guidelines manual, chapter 6](https://www.nice.org.uk/process/pmg20/chapter/reviewing-evidence)**: allows the use of existing reviews and of NICE's own earlier tables. It says nothing about single trials from somebody else's guideline.
+- `Dec 2025` **[IQWiG General Methods 8.0](https://www.iqwig.de/methoden/general-methods_version-8-0.pdf)**: no. From an earlier review it takes over only the list of studies, not the numbers (section 9.2.1).
+- `Oct 2026` **[GRADE Book](https://book.gradepro.org/map)**: we searched eight chapters for such a rule and found none.
+- `May 2022` **[Study in the BMJ](https://pmc.ncbi.nlm.nih.gov/articles/PMC9086856/)**: of 10,386 trials in reviews of side effects, the numbers of 17% could not be reproduced. In 3.5% of the pooled results the direction changed.
+
+- `Our test` We checked the table against 26 trials whose numbers we have from elsewhere. 20 were right and 6 were wrong, for example with the numbers of another trial. Of 11 p values, 7 were right.
+- `What we chose` Such numbers may fill a gap, under the conditions in section 6. They can never lift a grade above C, and they count only if the letter stays the same in all checks.
+- `Turned down` Never using them, as IQWiG does. It is the cleanest way, but then a trial that nobody may read for free hardly counts. So this rule is a way to bridge the time until we have the papers. Using a table without checking it: 6 of 26 rows were wrong. Giving every trial without a p value our common spread: Cochrane allows a borrowed spread only for a small part of the trials, and here it would be most of them.
+- `Effect` One letter of 77 questions on hair loss: minoxidil on the scalp for men against placebo, from D to C, and from "May help, not certain" to "More hair". Trials with usable numbers now hold 1,555 men instead of 621. The pooled result is smaller and more exact: 0.67 standard deviations (0.27 to 1.06) instead of 0.89 (−0.04 to 1.83). C holds without any one of the trials from the table, with half their difference and with our common spread. Two more results changed only their numbers: minoxidil on the scalp for women and finasteride on the scalp added to minoxidil for men. Light devices for men stay at D with one reason less: the table gives the size of one more trial, 123 men, and its abstract does not say who paid. So trials paid for by the maker no longer hold most of the people (44% instead of 54%).
+- `Weak point` **We knew the result before we wrote the rule.** It began with the question why minoxidil has such a low grade for men. We set the limit of one third wrong after we had counted our 6 of 26. The p values of three of the four trials stand only in the table. We cannot rule out that some men of the national trials also took part in the European one. For the German and the Scandinavian trial, only the guideline says that the groups were drawn by lot. Four trials from 1985 to 1987 with three groups still count as words only, because neither the abstract nor the table says how large the groups were. With groups of equal size the grade would be the same (0.66, 0.38 to 0.94).
+
+### What do we call the lowest grade?
+
+Until version 0.22 grade D was called "Very weak" and was orange-red. That looks like "does not work", but it means that nobody can tell yet.
+
+- `Nov 2026` **[Cochrane Handbook, chapter 15](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15)**: for very low certainty, say that the evidence is very uncertain, or that a treatment may help but the evidence is very uncertain (table 15.6.b).
+
+- `Our check` The trials show a benefit or a possible benefit for 17 of our 47 grades D on hair loss. For the other 30 they show no clear benefit or contradict each other.
+- `What we chose` "Uncertain", in yellow. What the trials found stands before the letter, with "but not certain" at grade D.
+- `Turned down` Calling the grade "May help". It would be wrong for 30 of the 47, and Cochrane keeps "may" without a warning for low certainty, our grade C. Grey, because it already means that nobody has tested it properly.
+- `Effect` None on any letter. Only the name, the colour and the words changed.
 
 ### Who paid, if the paper does not say?
 

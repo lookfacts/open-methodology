@@ -47,6 +47,11 @@ CORRELATION, OTHER_CORRELATIONS = 0.5, (0.4, 0.8)  # between the start and the e
 OTHER_SPREADS = (0.75, 1.25)  # times the common spread of a scale
 FEWEST_ANALYSED = 0.7  # share of the people randomized
 
+# Numbers of a trial that we take from the table of a guideline or review, because we cannot read the trial itself.
+ROWS_TO_CHECK, MOST_WRONG = 10, 1 / 3  # rows we can compare with numbers of our own, and how many of them may be wrong
+SECOND_HAND_CUT = 0.5  # the letter must hold if every such difference is only half as big
+SECOND_HAND_LIMIT = 2  # points: grade C
+
 
 # 1. Read ----------------------------------------------------------------------------------------------------------------
 
@@ -304,6 +309,23 @@ def reporting_bias(*signs: bool) -> int:
     """Could results be missing? One sign is enough: only small trials, mostly paid for by the maker; registered trials that
     were never published; small studies that stand out."""
     return int(any(signs))
+
+
+def table_is_good_enough(checked: int, wrong: int) -> bool:
+    """May we take numbers from this table at all?"""
+    return checked >= ROWS_TO_CHECK and wrong <= MOST_WRONG * checked
+
+
+def second_hand(off: int, off_without: int) -> int:
+    """More points to take off, as risk of bias, when numbers from a table would lift a grade above C. off: the points with
+    these numbers, off_without: the points without them."""
+    return max(0, min(off_without, SECOND_HAND_LIMIT) - off)
+
+
+def second_hand_holds(results: list[tuple[str, str]]) -> bool:
+    """Do numbers from a table count? results: letter and direction with them, then the same without any one of these trials,
+    with every such difference cut in half, and with the common spread instead of p values that only the table prints."""
+    return len(set(results)) == 1
 
 
 def large_association(low: float, high: float) -> int:
