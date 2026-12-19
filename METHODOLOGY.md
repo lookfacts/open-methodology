@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.24, draft, 19 December 2026.**
+**Version 0.25, draft, 19 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -61,7 +61,7 @@ GRADE stands for Grading of Recommendations, Assessment, Development and Evaluat
 Each grade comes with a direction:
 
 - **Benefit**: the treatment did better than the control on the main outcome, and the 95% confidence interval excludes "no effect".
-- **May help, not certain**: the trials together favour the treatment by at least 0.2 standard deviations, but the interval includes "no effect", or it no longer excludes it when we try other values for what we had to assume (section 8).
+- **May help, not certain**: the trials together favour the treatment by at least 0.2 standard deviations (for a yes/no outcome, a risk ratio of at least 1.11), but the interval includes "no effect", or it no longer excludes it when we try other values for what we had to assume (section 8).
 - **No clear benefit**: the interval includes "no effect", and the trials together do not favour the treatment by even that much.
 - **Harm**: the treatment did worse than the control.
 - With grade D, the words for a benefit or a harm also say "but not certain".
@@ -367,7 +367,15 @@ We do not add up points into a "quality score" per study.
   - **In a [published simulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4471592/)** of two trials that do not really differ, the ordinary interval found a real effect in 61% of cases and Hartung-Knapp in 15%.
   - **The price:** if the two trials really differ (I² 50%), the ordinary interval found an effect that was not there in 22% of cases, Hartung-Knapp in 5%. So if a result from two trials loses a point for imprecision, the page says next to it that the real uncertainty may be larger.
   - **Where the two intervals disagree today:** finasteride on the scalp for men, and spironolactone added to minoxidil for women. The ordinary interval gives "benefit", Hartung-Knapp would give "no clear benefit". The letters are the same either way.
-- **Yes/no outcomes**, such as the share of people who improved: pooled as a risk ratio, with the same random effects. The page also shows the difference in people out of 100. Important benefit and harm mean a risk ratio a quarter above or below 1. This rule is written down before any study that needs it was read; the code for it comes with the first such concern.
+- **Yes/no outcomes**, such as the share of people who improved: pooled as a risk ratio, with the same random effects and intervals. A risk ratio of 2 means that twice as many people improved.
+  - **The numbers:** how many people improved in each group and out of how many. If a paper prints only percentages, we turn them back into people. If it does not say how many people it analysed, the rule for averages above applies.
+  - **The good result counts:** if a paper counts the people who did not improve, we count the others. Otherwise the same trial would give another ratio.
+  - **Nobody improved in one group:** no ratio can be calculated from zero, so half a person is added to every number. A trial where nobody improved in either group adds no numbers.
+  - **Results for groups of different people** in one trial, such as mild and severe cases, are added up.
+  - **Limits:** an important benefit is a risk ratio of 1.25 or more, an important harm one of 0.8 or less. "May help, not certain" needs at least 1.11. For imprecision we count the people who improved, in both groups together.
+  - **Averages and shares are never pooled together.** If the main outcome is a share, a trial that prints only averages counts in words. If no trial prints a share, the averages are pooled, and the grade loses a point because the main outcome is missing.
+  - **In plain numbers:** the page also shows how many more people out of 100 improved. For the pooled result we start from the middle one of the shares that improved without the treatment.
+  - **When we wrote this:** the risk ratio and the number of people needed stood here before we read any study that needs them. The details above were added on 19 December 2026, after the papers on double chin and under-eye bags had been read.
 - **A difference printed only as an interval:** some papers print the average of each group and the interval of the difference, but not the difference itself. Then the averages give the difference and the interval gives only its error. If the averages are missing too, we take the middle of the interval.
 - **Split-body trials:** each person counts once, although both sides are measured.
 - **Different results at different places on the body:** if a trial measures two places, finds a difference at only one, and gives no usable numbers for the other, we do not use the number it prints. The trial counts as one that reports different results in words.
@@ -394,6 +402,8 @@ We do not add up points into a "quality score" per study.
 |---|---|
 | 800 patients, 240 for two points | Core GRADE, paper 2: 400 per group, and under 30% of that for two points. That many people are needed to find a small difference (0.2 standard deviations) reliably. |
 | 0.2 standard deviations for "may help" | IQWiG General Methods 8.0 uses 0.2 as the limit for a relevant difference. IQWiG asks that the whole interval lies beyond it. We use it only to choose between two words for an uncertain result. |
+| Risk ratio of 1.25 and 0.8 for an important difference | The usual limit of NICE. GRADE uses 1.25 and 0.75. 0.8 is the same distance as 1.25 the other way round (1 ÷ 1.25), so the answer does not depend on which group is named first. |
+| Risk ratio of 1.11 for "may help" | IQWiG General Methods 8.0, tables 3 and 4: for symptoms that are not serious, its smallest relevant effect is a risk ratio of 0.90 or 0.2 standard deviations. 1.11 is 0.90 the other way round. |
 | 300 events | The GRADE handbook's rule of thumb. 90 is the same 30%. |
 | Same side of "no effect" | Core GRADE, paper 3: no point is lost if most trials are on one side of the threshold, even when I² is high. |
 | A quarter of the patients | Ours. Core GRADE says "a substantial proportion" and gives no number. |
@@ -565,6 +575,22 @@ This follows Core GRADE for studies without randomization.
 When a rule decides a result, we do not settle it by habit. We look up how the main institutions handle the same problem today, compare their answers, test the options on numbers, and write down what we chose and what we turned down. Often the answer is that nothing changes, and we write that down too. Every three months we check whether the sources have changed. The newest question stands first.
 
 The dates are those of the sources. The site opened on 16 December 2026. Everything up to version 0.17 was settled before that. Later changes carry their own date in the change log.
+
+### How do we count people who improved?
+
+For double chin and under-eye bags, trials count how many people improved. Section 8 said that such shares are pooled as a risk ratio. It did not say what to do if nobody improved without the treatment, or from which ratio on a treatment "may help".
+
+- `Nov 2026` **[Cochrane Handbook, chapter 10](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10)**: pool ratios, not differences, because ratios vary less between trials (10.4.3). If one group has no events, software adds half a person. That pulls the result towards "no difference". Trials without events in both groups are left out (10.4.4).
+- `Nov 2026` **[Cochrane Handbook, chapter 15](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15)**: turn the pooled ratio back into numbers of people. The middle one of the shares in the comparison groups is often a reasonable start (15.4.4).
+- `Dec 2025` **[IQWiG General Methods 8.0](https://www.iqwig.de/methoden/general-methods_version-8-0.pdf)**, section 3.3.3: limits for risk ratios and for averages stand side by side, 0.90 next to 0.2 standard deviations. Whether the good or the bad result is counted has to be decided for each outcome.
+- `2024` **[NICE, methods of guideline NG239](https://www.ncbi.nlm.nih.gov/books/NBK603364/bin/NG239-Methods.pdf)**: 0.8 and 1.25 as the usual limits. NICE changed the 0.75 of GRADE to 0.8 to make both sides equal. We know only the summary of a search.
+- `Oct 2013` **[GRADE handbook](https://gdt.gradepro.org/app/handbook/handbook.html)**: a quarter more or fewer as the usual limit.
+- `Not read` The Core GRADE paper on imprecision (BMJ 2025) was closed to our program.
+
+- `Our test` We calculated the two questions with the most trials in other ways. Deoxycholic acid, 7 trials: risk ratio 2.83 (2.03 to 3.95). As a difference it is 45 more people out of 100 (35 to 55), in standard deviations 1.07 (0.79 to 1.35). Fillers in hollows under the eyes, 6 trials: risk ratio 7.88 (3.61 to 17.19). Without the two trials where at most one person improved without the filler it is 6.27 (4.14 to 9.51). Every way gives a benefit.
+- `What we chose` Risk ratios, half a person for an empty group, 0.8 and 1.25 for an important difference, 1.11 for "may help".
+- `Turned down` Pooling differences, because they depend on how many people improve without the treatment. Turning shares into standard deviations, because few readers can picture them. 0.75 for an important harm, which we had written down before: then the answer could change with the name of the first group.
+- `Effect` No grade of hair loss or dark circles changed. 0.75 instead of 0.8 would change no letter today, and no result needs the limit of 1.11. These are the first grades of double chin and under-eye bags.
 
 ### May we take numbers from somebody else's table?
 

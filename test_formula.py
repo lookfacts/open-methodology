@@ -144,6 +144,43 @@ def test_the_other_checks():
     assert [formula.reporting_bias(False, x) for x in (False, True)] == [0, 1]
 
 
+def test_shares_of_people_become_a_risk_ratio():
+    """60 of 100 against 30 of 100: twice as many, and 30 more out of 100."""
+    value, error = formula.log_risk_ratio(60, 100, 30, 100)
+    assert exp(value) == close(2) and error == close(sqrt(1 / 60 - 1 / 100 + 1 / 30 - 1 / 100))
+    assert formula.more_in_100(value, 0.3) == close(30)
+    assert formula.difference_in_shares(60, 100, 30, 100).value == close(0.3)
+
+
+def test_never_more_than_everybody():
+    assert formula.more_in_100(log(5), 0.4) == close(60)
+
+
+def test_groups_where_nobody_or_everybody_improved():
+    assert formula.log_risk_ratio(0, 20, 0, 20) is None  # says nothing about which one is better
+    assert exp(formula.log_risk_ratio(17, 23, 0, 23).value) == close(17.5 / 0.5)
+    everybody = formula.log_risk_ratio(20, 20, 20, 20)
+    assert everybody.value == 0 and everybody.error > 0
+
+
+def test_swapping_the_groups_only_turns_the_sign():
+    there, back = formula.log_risk_ratio(43, 50, 27, 48), formula.log_risk_ratio(27, 48, 43, 50)
+    assert there.value == close(-back.value) and there.error == close(back.error)
+    assert formula.YES_NO.important == close(-log(0.8)) and formula.YES_NO.relevant == close(-log(0.9))
+
+
+@pytest.mark.parametrize("events, low, high, points", [
+    (300, 1.1, 2, 0), (299, 1.1, 2, 1), (89, 1.1, 2, 2), (400, 0.9, 1.6, 1), (400, 0.79, 1.26, 2), (400, 0.81, 1.26, 1)])
+def test_imprecision_of_a_yes_no_outcome(events, low, high, points):
+    middle = (log(low) + log(high)) / 2
+    assert formula.imprecision(events, Pooled(middle, log(low), log(high), 0), formula.YES_NO) == points
+
+
+@pytest.mark.parametrize("ratio, word", [(1.12, "possible_benefit"), (1.1, "no_clear_benefit"), (0.5, "no_clear_benefit")])
+def test_words_for_an_uncertain_risk_ratio(ratio, word):
+    assert formula.direction([Pooled(log(ratio), log(ratio) - 1, log(ratio) + 1, 0)], limits=formula.YES_NO) == word
+
+
 @pytest.mark.parametrize(("low", "high", "points"), [(2.0, 2.9, 0), (2.1, 2.9, 1), (5.5, 11.6, 2), (0.26, 0.37, 1), (0.05, 0.19, 2), (0.03, 0.75, 0)])
 def test_a_strong_link_needs_the_whole_interval(low, high, points):
     assert formula.large_association(low, high) == points
