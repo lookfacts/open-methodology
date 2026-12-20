@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.26, draft, 20 December 2026.**
+**Version 0.27, draft, 20 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -223,8 +223,8 @@ For each factor we answer two questions:
   - If the two passes differ, a third pass reads the same text and both answers, then decides.
 - **Checks on exclusions:** the same full-text reading covers a random 10% of agreed exclusions. If that sample turns up a wrongly excluded eligible study, every exclusion with the same reason is read again.
 - **Human check:** no person screens records one by one. Before a page leaves draft, a person will compare the numbers behind every grade with the source. No page has passed this check yet.
-- **Limits:** all passes use the same model, so they are not fully independent. Reading the full text and checking a sample of exclusions make up for part of that.
-- **Records kept:** every AI answer is stored with the model name and date. A person's decision is never overwritten by a later AI run.
+- **Limits:** the passes can share mistakes. Reading the full text and checking a sample of exclusions make up for part of that.
+- **Records kept:** every AI answer is stored with its date. A person's decision is never overwritten by a later AI run.
 - **Generous by design:** when the abstract does not allow a decision, the record goes on to full text. Missing an eligible study costs more than reading an extra one.
 - **Full texts:** we read only copies we may legally access, through official services. Full texts stay out of our repository; we record facts in our own words.
 
@@ -246,13 +246,13 @@ Where we disagree, the page says so and explains why, usually because newer tria
 
 ## 6. Extracting data
 
-1. A language model makes two independent extraction passes per study.
+1. Language models make two independent extraction passes per study.
 2. Every number must point to where it appears in the source (page, table or sentence).
    Old agency reviews are scans. A computer turns them into text, and the reader checks every number on the picture of the page.
    If an interval is printed for another level than 95%, for example 98.33% because several doses were tested, we record the level and convert it.
 3. Code compares the passes fact by fact and searches the source text for every number and quoted passage. Where the passes differ, a third pass reads the source and proposes the answer. The points of disagreement, and any number the code could not find in the source, are stored with the study. In studies of linked factors, the readers also mark results whose printed numbers cannot all be right, for example a total outside its own subgroups. Such a result does not count before a person has looked at it.
 4. A person will check every number that feeds a grade against the source, starting with those points. Until then the grade is a draft.
-5. The language model only reads. Differences between groups, pooled results, AMSTAR 2 ratings, overall risk of bias and grades are calculated by code.
+5. The language models only read. Differences between groups, pooled results, AMSTAR 2 ratings, overall risk of bias and grades are calculated by code.
 6. We record:
    - Study design and number randomized
    - Population
@@ -567,7 +567,8 @@ This follows Core GRADE for studies without randomization.
 
 ## 12. Use of AI
 
-- **Where we use it:** a language model helps search, screen and extract data, and drafts most of the text on the site.
+- **Where we use it:** language models help search, screen and extract data, and draft most of the text on the site.
+- **Which models:** two different AI models read every new study, and a third reading settles what differs. From time to time we check the data again with other or newer models.
 - **What it never does:** set a grade. Grades are calculated by the rules in section 8.
 - **Human check:** before a page leaves draft, a person will compare the numbers behind every grade with the source.
 
@@ -860,7 +861,7 @@ Studies without randomization start at C. If a factor and a problem go together 
 
 ### Does AI judge trials the way people do?
 
-A language model reads our trials and rates how far each one could mislead (section 7). Code turns its answers into the overall rating. So we compared its ratings with those that published reviews gave to the same trials. We wrote the plan before we looked at any of them. The bar stood before we compared the first one: agree with the reviews at least as often as they agree with each other.
+Language models read our trials and rate how far each one could mislead (section 7). Code turns their answers into the overall rating. So we compared these ratings with those that published reviews gave to the same trials. We wrote the plan before we looked at any of them. The bar stood before we compared the first one: agree with the reviews at least as often as they agree with each other.
 
 - `Nov 2026` **[Journal of Medical Internet Research](https://doi.org/10.2196/108001)**: a model trained for this task and 24 trials. 73 to 74% of its ratings were right. After clinicians had checked them, 82 to 85% were.
 - `Sep 2026` **[Journal of Medical Internet Research](https://doi.org/10.2196/84915)**: one model and 29 trials from Cochrane reviews. It agreed with the Cochrane authors on where there is a problem in 75% of the ratings.
