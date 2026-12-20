@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.27.1, draft, 20 December 2026.**
+**Version 0.28, draft, 20 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -97,7 +97,7 @@ For each concern we fill in one card before reading any study. The code reads th
 | **Main outcome** | One, chosen in the order below. |
 | **Backup outcomes** | Used only when a trial does not report the main one. |
 | **Stand-in or visible** | Is the main outcome something people see, or a measured number that stands in for it, such as a hair count, skin thickness or moisture? |
-| **Shortest follow-up** | Long enough for the treatment to work and for temporary effects, such as swelling, to settle. Counted from the last session for treatments given in sessions. |
+| **Shortest follow-up** | Long enough for the treatment to work and for temporary effects, such as swelling, to settle. Counted from the last session for treatments given in sessions. If a concern has both, creams or tablets used every day for months and treatments given in a few sessions, the card may name one time for each. |
 | **Smallest difference people notice** | Only from a published study. Otherwise the card says "not known". |
 | **Expected differences** | Up to three reasons why trials may differ, each with its direction, for example "larger effect with the higher dose". Explanations found later do not count. |
 | **Guidelines** | Those we compare our grades with (section 5). |
@@ -578,6 +578,20 @@ When a rule decides a result, we do not settle it by habit. We look up how the m
 
 The dates are those of the sources. The site opened on 16 December 2026. Everything up to version 0.17 was settled before that. Later changes carry their own date in the change log.
 
+### Must a cream and an injection be followed for the same time?
+
+Creams against wrinkles are used every day for months, and the FDA counted the result after 24 weeks of use. Injections and needles are given in one or a few sessions, and then nothing more is done. Our card for wrinkles had one shortest follow-up for both, 24 weeks.
+
+- `Aug 2023` **[Cochrane Handbook, chapter 3](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-03)**: choose the time of measurement beforehand, by the course of the condition and the length of the treatment (3.2.4). It names no shortest time.
+- `Dec 2025` **[IQWiG General Methods 8.0](https://www.iqwig.de/methoden/general-methods_version-8-0.pdf)**: the shortest duration of a trial follows the accepted standards for showing that this kind of treatment works, above all the guidance of regulators (3.2.3). What is used for years needs long trials.
+- `2021 to 2026` **FDA, five approvals of injections for fine lines or aging skin**: the share of people who improved was counted 4 weeks after the last session in two of them ([P110033/S059](https://www.accessdata.fda.gov/cdrh_docs/pdf11/P110033S059B.pdf), [P110033/S099](https://www.accessdata.fda.gov/cdrh_docs/pdf11/P110033S099B.pdf)), after 8 weeks in one ([P170002/S012](https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170002S012B.pdf)), after 12 weeks in one ([P050052/S162](https://www.accessdata.fda.gov/cdrh_docs/pdf5/P050052S162B.pdf)), and a year after the first session in one ([P030050/S039](https://www.accessdata.fda.gov/cdrh_docs/pdf3/P030050S039B.pdf)).
+- `Not read` The Core GRADE paper on indirectness (BMJ 2025) and the NICE guidelines manual were closed to our program.
+
+- `Our test` We graded the 14 treatments with 4, 8, 12 and 24 weeks. With 12 or 24 weeks, hyaluronic acid filler has a C instead of a B, because its largest trial counted the result after 8 weeks. With 4 weeks, skin boosters have a C instead of a D. All other letters stay the same.
+- `What we chose` A card may name a second shortest follow-up for treatments given in sessions, counted from the last one. For wrinkles it is 8 weeks, the same as for under-eye bags. Creams and tablets keep 24 weeks. We wrote this down before we read a result of these trials.
+- `Turned down` 24 weeks for everything: most trials of injections end before that, and the reason would be our card, not the trials. 4 weeks: part of what is seen then can be swelling. 12 weeks: it would set aside a trial that the FDA accepted.
+- `Effect` First grades of 14 treatments with needles and injections for wrinkles: one B (hyaluronic acid filler), nine D, and four without a trial that has a comparison group. The B depends on this rule: with 24 weeks it would be a C. No other grade has changed.
+
 ### What about trials published as letters?
 
 Journals print short trials as letters to the editor. PubMed has no abstract for a letter, only a title. Our search looked for words such as "randomized" or "placebo", so it missed several trials that reviews cite.
@@ -1003,4 +1017,4 @@ Many older papers print a difference and "p < 0.001", but no interval.
 7. Is 20 randomized patients the right floor for calling a single trial "Inconclusive" (section 2b)?
 8. Is "four of five domains" the right point for calling a trial high risk of bias when no single domain is high (section 7)? The guidance for RoB 2 allows it and gives no number. Published reviews of our trials do it rarely: none of their 6 ratings with four or five doubtful domains was high, and 6 of their 45 with two or three were. It decides no letter today. With three instead of four, one letter would change: spironolactone added to minoxidil for women, from C to D.
 9. Is a person needed to settle the three trials with impossible numbers, or should we write to their authors first, as the Cochrane Handbook advises?
-10. For treatments given in sessions, the shortest follow-up should be counted from the last session (section 3). Our data so far hold only the time since the first one, so some trials pass as long enough although they are not. Should we read the date of the last session from every paper? It can change no letter today, because every such treatment that we have graded, microneedling and platelet-rich plasma, is already at D.
+10. For treatments given in sessions, the shortest follow-up should be counted from the last session (section 3). Our data on hair loss hold only the time since the first one, so some trials there pass as long enough although they are not. Should we read the date of the last session from every paper? It can change no letter today, because every such treatment that we have graded, microneedling and platelet-rich plasma, is already at D.
