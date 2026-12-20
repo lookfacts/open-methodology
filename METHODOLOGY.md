@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.27, draft, 20 December 2026.**
+**Version 0.27.1, draft, 20 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -353,7 +353,7 @@ We do not add up points into a "quality score" per study.
 
   This order is the same for every trial. It never depends on how far apart the groups started, because choosing after seeing the numbers would be picking the result.
 - **Changes without a printed spread:** we estimate the spread from the spreads at the start and at the end, and assume that the two are correlated by 0.5 (0 means that the starting value says nothing about the final one, 1 that it decides it). If only one of the two spreads is printed, it stands for both. For counts and device measurements the real correlation is usually higher, so our interval is then too wide rather than too narrow. For symptom scores 0.5 is about right. Every result is repeated with 0.4 and 0.8 (see "The check" below).
-- **Trials that print less:** if a difference is printed without the number of people per group, we use the numbers randomized to each group. If only the total is printed and the trial has two groups, we assume equal groups: of all possible splits, that gives the smallest standardized difference. With more groups we do not guess.
+- **Trials that print less:** if a difference is printed without the number of people per group, we use the numbers randomized to each group. If only the total is printed and the trial has two groups, we assume equal groups: of all possible splits, that gives the smallest standardized difference. With more groups we do not guess. Where two sides of the same people are compared, only the people who had both of these sides count, not everybody in the trial.
 - **Trials that do not say how many people they analysed:** some papers print averages with their spread and only the number randomized. If nothing above gives a result, we use the number randomized, less the people lost if the paper says how many. This makes the interval a little too narrow, so every such result is repeated as if only 70% of the people had been analysed.
 - **Trials that give no usable numbers:** trials that print none of these add no numbers, but what they report in words (better, no clear difference, worse) still counts: if trials with at least a quarter of the patients differ from the pooled result in this way, that is inconsistency, and the direction becomes "mixed". If the pooled interval includes no effect, "better" in words does not contradict it, only "worse" does.
 - **Impossible numbers:** if the numbers of the result we would use cannot exist, the trial waits until a person has checked it. Examples are a value higher than the method or the group size allows, or two counts of the same people that exclude each other. It then does not count, with its numbers or its words, and no other report on the same people replaces it. The page names it with the reason and says what the result would be with it. A surprising result, a small spread or a p value that does not fit the averages is not enough. We only write that down, because another test or an adjusted analysis can explain it.
