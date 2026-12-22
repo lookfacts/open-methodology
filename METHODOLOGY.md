@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.28, draft, 20 December 2026.**
+**Version 0.29, draft, 22 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -97,7 +97,7 @@ For each concern we fill in one card before reading any study. The code reads th
 | **Main outcome** | One, chosen in the order below. |
 | **Backup outcomes** | Used only when a trial does not report the main one. |
 | **Stand-in or visible** | Is the main outcome something people see, or a measured number that stands in for it, such as a hair count, skin thickness or moisture? |
-| **Shortest follow-up** | Long enough for the treatment to work and for temporary effects, such as swelling, to settle. Counted from the last session for treatments given in sessions. If a concern has both, creams or tablets used every day for months and treatments given in a few sessions, the card may name one time for each. |
+| **Shortest follow-up** | Long enough for the treatment to work and for temporary effects, such as swelling, to settle. Counted from the last session for treatments given in sessions. If a concern has both, creams or tablets used every day for months and treatments given in a few sessions, the card may name one time for each. Lamps used several times a week for weeks count like creams. |
 | **Smallest difference people notice** | Only from a published study. Otherwise the card says "not known". |
 | **Expected differences** | Up to three reasons why trials may differ, each with its direction, for example "larger effect with the higher dose". Explanations found later do not count. |
 | **Guidelines** | Those we compare our grades with (section 5). |
@@ -352,8 +352,9 @@ We do not add up points into a "quality score" per study.
   5. a difference with an exact p value. It comes last because papers often print p for the final values, not for the changes.
 
   This order is the same for every trial. It never depends on how far apart the groups started, because choosing after seeing the numbers would be picking the result.
+- **Left and right printed apart:** if a trial measures both eyes or both sides of the face with the same treatment and prints a result for each, but none for both together, the right side counts. The left one is named next to it. The choice is fixed beforehand, so nobody can pick the better side.
 - **Changes without a printed spread:** we estimate the spread from the spreads at the start and at the end, and assume that the two are correlated by 0.5 (0 means that the starting value says nothing about the final one, 1 that it decides it). If only one of the two spreads is printed, it stands for both. For counts and device measurements the real correlation is usually higher, so our interval is then too wide rather than too narrow. For symptom scores 0.5 is about right. Every result is repeated with 0.4 and 0.8 (see "The check" below).
-- **Trials that print less:** if a difference is printed without the number of people per group, we use the numbers randomized to each group. If only the total is printed and the trial has two groups, we assume equal groups: of all possible splits, that gives the smallest standardized difference. With more groups we do not guess. Where two sides of the same people are compared, only the people who had both of these sides count, not everybody in the trial.
+- **Trials that print less:** if a difference is printed without the number of people per group, we use the numbers randomized to each group. If only the total is printed and the trial has two groups, we assume equal groups: of all possible splits, that gives the smallest standardized difference. With more groups we do not guess. The same holds for a trial that divides its people into groups and compares the two sides of the face within each group: only the people of one group count for one comparison. Where two sides of the same people are compared, only the people who had both of these sides count, not everybody in the trial.
 - **Trials that do not say how many people they analysed:** some papers print averages with their spread and only the number randomized. If nothing above gives a result, we use the number randomized, less the people lost if the paper says how many. This makes the interval a little too narrow, so every such result is repeated as if only 70% of the people had been analysed.
 - **Trials that give no usable numbers:** trials that print none of these add no numbers, but what they report in words (better, no clear difference, worse) still counts: if trials with at least a quarter of the patients differ from the pooled result in this way, that is inconsistency, and the direction becomes "mixed". If the pooled interval includes no effect, "better" in words does not contradict it, only "worse" does.
 - **Impossible numbers:** if the numbers of the result we would use cannot exist, the trial waits until a person has checked it. Examples are a value higher than the method or the group size allows, or two counts of the same people that exclude each other. It then does not count, with its numbers or its words, and no other report on the same people replaces it. The page names it with the reason and says what the result would be with it. A surprising result, a small spread or a p value that does not fit the averages is not enough. We only write that down, because another test or an adjusted analysis can explain it.
@@ -392,7 +393,7 @@ We do not add up points into a "quality score" per study.
 - **Numbers that stand only in a figure:** if the text of a paper gives no usable number, we look at its figures. We use a figure only if it prints the number. We never measure bars or lines.
 - **Counting area (hair loss):** hairs counted on a stated area, for example a circle of 5.1 cm², are converted to hairs per cm². Changes in percent are not.
 - **Patients for imprecision:** those in trials with usable numbers, and those covered by the rule on p limits above.
-- **Trials that mixed causes**, for example men and women, without separate results count for both causes. If they hold over half of the patients, that is one indirectness problem.
+- **Trials that mixed causes**, for example men and women, without separate results count for both causes. If they hold over half of the patients, that is one indirectness problem. A trial that we read for two problems, for example skin and nails, gives each problem only its own results. Having a cause in each of them does not make it a mix.
 - **Unpublished trials:** a registered trial without results lowers the grade only if it asks the same question. We judge each one and keep the reason.
 - **Trials we cannot read:** a published trial with neither an abstract nor a free copy is judged from its title. If it asks the graded question, the page says that it exists and that we have not read it. It never changes a grade. If it is the only trial of the question, we give no grade and do not say "No RCTs".
 - **Direction:** benefit or harm when the 95% interval excludes zero, also with the other values that we try for our assumptions. Mixed when trials with at least a quarter of the patients contradict the overall result. Otherwise "may help" from 0.2 standard deviations on, and no clear benefit below that (section 2). If no trial gives usable numbers, the page says "Cannot tell yet" instead, because "no clear benefit" would sound like a tested result.
@@ -591,6 +592,23 @@ Creams against wrinkles are used every day for months, and the FDA counted the r
 - `What we chose` A card may name a second shortest follow-up for treatments given in sessions, counted from the last one. For wrinkles it is 8 weeks, the same as for under-eye bags. Creams and tablets keep 24 weeks. We wrote this down before we read a result of these trials.
 - `Turned down` 24 weeks for everything: most trials of injections end before that, and the reason would be our card, not the trials. 4 weeks: part of what is seen then can be swelling. 12 weeks: it would set aside a trial that the FDA accepted.
 - `Effect` First grades of 14 treatments with needles and injections for wrinkles: one B (hyaluronic acid filler), nine D, and four without a trial that has a comparison group. The B depends on this rule: with 24 weeks it would be a C. No other grade has changed.
+
+Lamps came next, and they are neither. A light mask for home use is worn for some minutes several times a week, for weeks on end.
+
+- `2012 to 2026` **FDA, four clearances of lamps for wrinkles**: the result was counted 8 weeks after the start and again 3 months after the last use in two of them ([K120775](https://www.accessdata.fda.gov/cdrh_docs/pdf12/K120775.pdf), [K140471](https://www.accessdata.fda.gov/cdrh_docs/pdf14/K140471.pdf)), after a course of 6 weeks in one ([K242382](https://www.accessdata.fda.gov/cdrh_docs/pdf24/K242382.pdf)), and in week 14 in one ([K260598](https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260598.pdf)).
+- `Our test` With 24 weeks from the start, or with 8 weeks after the last use, lamps for wrinkles get the same letter, a D: the trials are few, small and mostly at risk of bias.
+- `What we chose` Lamps count like creams, 24 weeks from the start, because they are used in the same way: often, at home, and as long as the person wants the result to last. We wrote this down before we read a result of these trials.
+- `Turned down` A third time for lamps alone: it would follow what the makers chose, and it would change no letter.
+
+### Left eye or right eye?
+
+Some trials give everybody one treatment for the whole face, measure the lines beside both eyes, and print one result for the left eye and another for the right. One person must not count twice, and whoever may choose between the two results can choose the nicer one.
+
+- `2023` **[Cochrane Handbook, chapter 6](https://training.cochrane.org/handbook/current/chapter-06)** (version 6.5, chapter last updated in August 2023): counting eyes instead of people is a mistake, because the two eyes of one person are alike.
+- `2019` **[Cochrane Handbook, chapter 5](https://training.cochrane.org/handbook/current/chapter-05)** (chapter last updated in October 2019): how to choose between several results of one study must be fixed beforehand. It names an order of preference, the middle result, or an average.
+- `Our test` Eight of our trials about wrinkles print the two sides apart. In six of them both sides lead to the same answer. In two, the right side shows a clear difference between the groups and the left side does not. No letter depends on the choice.
+- `What we chose` The right side counts and the left one is named next to it. The choice has nothing to do with the skin. It is only fixed for every trial.
+- `Turned down` An average of both sides: its spread depends on how alike the two sides are, and no paper prints that. The side with the clearer result: that would be picking.
 
 ### What about trials published as letters?
 
