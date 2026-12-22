@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.29, draft, 22 December 2026.**
+**Version 0.30, draft, 22 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -296,7 +296,7 @@ We do not add up points into a "quality score" per study.
 | Randomization and how it was concealed | Without it, the groups may differ from the start. |
 | Control: placebo, sham, no treatment, or another treatment | Many trials on skin and hair have a large placebo response. |
 | Blinding of patients and of whoever assessed the photos | Unblinded assessors tend to see more improvement. |
-| Number randomized per arm | Feeds the imprecision rule (section 8). |
+| Number randomized per arm | Feeds the imprecision rule (section 8). If the paper does not say it, the number analysed stands in. |
 | Share of patients lost before the end | Over 20%, or unequal between arms, makes results less reliable. |
 | Duration | Compared with the shortest follow-up on the card. |
 | How the outcome was measured | Counts and measurements are more objective than impressions, but people may not notice what they show. |
@@ -356,6 +356,7 @@ We do not add up points into a "quality score" per study.
 - **Changes without a printed spread:** we estimate the spread from the spreads at the start and at the end, and assume that the two are correlated by 0.5 (0 means that the starting value says nothing about the final one, 1 that it decides it). If only one of the two spreads is printed, it stands for both. For counts and device measurements the real correlation is usually higher, so our interval is then too wide rather than too narrow. For symptom scores 0.5 is about right. Every result is repeated with 0.4 and 0.8 (see "The check" below).
 - **Trials that print less:** if a difference is printed without the number of people per group, we use the numbers randomized to each group. If only the total is printed and the trial has two groups, we assume equal groups: of all possible splits, that gives the smallest standardized difference. With more groups we do not guess. The same holds for a trial that divides its people into groups and compares the two sides of the face within each group: only the people of one group count for one comparison. Where two sides of the same people are compared, only the people who had both of these sides count, not everybody in the trial.
 - **Trials that do not say how many people they analysed:** some papers print averages with their spread and only the number randomized. If nothing above gives a result, we use the number randomized, less the people lost if the paper says how many. This makes the interval a little too narrow, so every such result is repeated as if only 70% of the people had been analysed.
+- **Trials that do not say how many people were randomized:** the people analysed stand in, and the trial counts with them wherever this section asks for the number of patients. If its results cover different numbers of people, the largest counts. This makes a trial look too small rather than too large, because people who left are missing. If neither number is printed, the trial counts as 0 people, and the page says that the number is not stated.
 - **Trials that give no usable numbers:** trials that print none of these add no numbers, but what they report in words (better, no clear difference, worse) still counts: if trials with at least a quarter of the patients differ from the pooled result in this way, that is inconsistency, and the direction becomes "mixed". If the pooled interval includes no effect, "better" in words does not contradict it, only "worse" does.
 - **Impossible numbers:** if the numbers of the result we would use cannot exist, the trial waits until a person has checked it. Examples are a value higher than the method or the group size allows, or two counts of the same people that exclude each other. It then does not count, with its numbers or its words, and no other report on the same people replaces it. The page names it with the reason and says what the result would be with it. A surprising result, a small spread or a p value that does not fit the averages is not enough. We only write that down, because another test or an adjusted analysis can explain it.
 - **Pooling:** random effects. Trials use different scales and count on different areas, so the grade uses the standardized difference.
@@ -578,6 +579,21 @@ This follows Core GRADE for studies without randomization.
 When a rule decides a result, we do not settle it by habit. We look up how the main institutions handle the same problem today, compare their answers, test the options on numbers, and write down what we chose and what we turned down. Often the answer is that nothing changes, and we write that down too. Every three months we check whether the sources have changed. The newest question stands first.
 
 The dates are those of the sources. The site opened on 16 December 2026. Everything up to version 0.17 was settled before that. Later changes carry their own date in the change log.
+
+### What if a paper does not say how many people were randomized?
+
+We weigh trials by the number of people randomized. Some papers print only how many were analysed. Our program then counted 0 people, so a large weak trial weighed nothing. We noticed it while reading a trial of calcium for brittle nails (PMID 11185608): 683 women were analysed, and it counted as 0.
+
+- `Oct 2019` **[Cochrane Handbook, chapter 5](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05)**: write down both numbers for each group, the people randomized and the people analysed (5.3.6). It does not say which one to use if the other is missing.
+- `Nov 2026` **[Cochrane Handbook, chapter 10](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10)**: papers often leave unclear whether their numbers cover everybody who was randomized. Ask the authors if possible, and say openly what you assume (10.12).
+- `Dec 2025` **[IQWiG General Methods 8.0](https://www.iqwig.de/methoden/allgemeine-methoden_v8-0.pdf)**: a result is generally not used if more than 30% of the people are missing from the analysis (10.3.11). It does not say what to do if nobody knows how many are missing.
+- `Not read` The Core GRADE paper on imprecision (BMJ 2025) and the NICE guidelines manual were closed to our program.
+
+- `Our test` We computed all 290 grades again. In 82 of the 895 trials behind them, the number randomized is missing. Seven of these print the number analysed, 1,327 people in all. Six grades change, two of them by a letter.
+- `What we chose` The number analysed stands in. It is printed, and it is closer to the truth than 0.
+- `Turned down` Keeping 0: the trials that report worst would then weigh least, and their weaknesses would not count. Leaving such trials out: their results would be lost. Using the number analysed for every trial: a trial that lost many people would look as if it had been planned small.
+- `Weak point` We knew the results when we made this change. We made it because 0 is wrong, and it moves one letter down and one up. We have not asked the authors. The other 75 trials print neither number and still count as 0 people.
+- `Effect` Tretinoin cream for wrinkles goes from B to C: 59% of the people are now in trials at high or unclear risk of bias, more than half. Before, it was 45%. Other supplements for the nails go from D to C: with the calcium trial they rest on 843 people instead of 160. Four more grades keep their D with a new number of people.
 
 ### Must a cream and an injection be followed for the same time?
 
