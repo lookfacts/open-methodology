@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.30, draft, 22 December 2026.**
+**Version 0.31, draft, 22 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -382,8 +382,8 @@ We do not add up points into a "quality score" per study.
 - **A difference printed only as an interval:** some papers print the average of each group and the interval of the difference, but not the difference itself. Then the averages give the difference and the interval gives only its error. If the averages are missing too, we take the middle of the interval.
 - **Split-body trials:** each person counts once, although both sides are measured. If the trial had further groups, only the people who had the two sides we compare count.
 - **Different results at different places on the body:** if a trial measures two places, finds a difference at only one, and gives no usable numbers for the other, we do not use the number it prints. The trial counts as one that reports different results in words.
-- **Numbers for several places on the body:** we average them. They come from the same people, so the interval of the average is as wide as the average interval, not narrower.
-- **Separate results for men and women** count only for the matching cause. If one of the compared groups has no men at all, the trial says nothing about men, and the other way round.
+- **Numbers for several places on the body:** we average them, unless we rank the places apart. They come from the same people, so the interval of the average is as wide as the average interval, not narrower.
+- **Separate results for one cause**, such as men, women, the frown lines or the lines beside the eyes, count only for that cause. A result for all of them together is used only for a cause without a result of its own. If one of the compared groups has no men at all, the trial says nothing about men, and the other way round.
 - **Several doses in one trial:** the approved dose for this problem counts, for example 1 mg of finasteride. If several are approved, the highest of them, for example 5% minoxidil solution rather than 2% for men. If no dose is approved, the highest one.
 - **p printed only as a limit:** many older papers print a difference and "p < 0.001", without an interval.
   - **Not pooled:** we show the difference but do not pool it. The Cochrane Handbook allows reading "p < 0.001" as "p = 0.001". In a large trial that would shrink a big effect to a small fraction of its size and then make the other trials look inconsistent with it.
@@ -811,6 +811,19 @@ Many studies of iron mix several kinds of hair loss and give one result for all 
 - `Turned down` Keeping them with a point off, because nobody in them can have the kind we ask about. Leaving out every mixed study, because then most of what is known about iron would be lost.
 - `What is left` We found this after we had seen the results for iron. The change makes the result weaker, not stronger.
 - `Effect` Iron and male pattern hair loss: from linked to unclear, before the grade was saved (version 0.18). Treatments already followed this rule, and no grade of a treatment changed.
+
+### What if one trial treats several places and we rank each place apart?
+
+Trials of the forehead often treat the frown lines, the lines across the forehead and the lines beside the eyes of the same people. A treatment can work well at one place and poorly at another, so we rank the three apart. Until version 0.30 our rule on separate results named only men and women.
+
+- `Aug 2023` **[Cochrane Handbook, chapter 3](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-03)**: say beforehand what happens to studies in which only some people fit the question, and use the results of those who do.
+- `Aug 2023` **[Cochrane Handbook, chapter 6, section 6.2.7](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06)**: if several places on one person get the same treatment and each is judged, counting places as if they were people makes the result look more certain than it is.
+- `Our test` We computed all 382 saved grades again with the wider rule. None changed. Apart from men and women, one trial so far prints a result for a single kind of the problem, chronic shedding, and no grade rests on it.
+
+- `What we chose` A result for one place counts only in the ranking of that place, with the number of people. A result for all places together counts for a place only if the trial prints none for it, and then as a trial that mixed causes.
+- `Turned down` Averaging the places, as we do when we rank them together: it would hide that a treatment works at one of them only. Adding the places up as if they were people: the same person would count three times.
+- `What is left` The three rankings are not independent of each other. Many of the people in them are the same.
+- `Effect` No grade changed. We wrote the rule before we screened any paper for these lines. We already knew the results of about 110 trials that we had read for other problems, such as wrinkles, and that also rated lines at one of these places.
 
 ### How do we combine averages with counts of people?
 
