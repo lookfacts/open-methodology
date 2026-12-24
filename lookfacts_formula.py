@@ -1,13 +1,14 @@
 """The LookFacts formula: from the numbers in single studies to a grade.
 
 Every grade on lookfacts.com is calculated with this file. METHODOLOGY.md explains the rules in words and names their
-sources (sections 8 and 8b).
+sources (sections 8, 8b and 8c).
 
     1. Read      what a paper prints becomes a difference and its error
     2. Compare   the difference becomes standard deviations, a unit that all studies share
     3. Pool      all studies become one result
     4. Check     five questions take points off
     5. Grade     the points become a letter, the result becomes a word
+    6. Compare two treatments   the same steps, where they need another rule
 
 An invented example. Five trials of 60 + 60 people count hairs. People differ by 20 hairs, and the treated groups gained
 8 to 12 more than placebo:
@@ -45,6 +46,7 @@ RELEVANT_RATIO = 1 / 0.9  # risk ratio; what RELEVANT is for averages
 IMPORTANT_RATIO = 1.25  # risk ratio; 0.8 is the same the other way round
 BEYOND_CHANCE = 50  # I², in percent
 ENOUGH_STUDIES = 10  # for the test of small studies
+ENOUGH_TO_COMPARE = 3  # trials of two treatments against each other; with fewer we do not grade the pair
 
 
 class Limits(NamedTuple):
@@ -230,7 +232,15 @@ class Pooled:
     @property
     def negligible(self) -> bool:
         """The whole interval is too close to zero to matter."""
-        return self.ci_low > -RELEVANT and self.ci_high < RELEVANT
+        return self.within(RELEVANT)
+
+    def within(self, limit: float) -> bool:
+        """The whole interval lies closer to zero than this, on both sides."""
+        return -limit < self.ci_low and self.ci_high < limit
+
+    def beyond(self, limit: float) -> bool:
+        """The interval reaches at least this far on both sides, so it allows opposite answers."""
+        return self.ci_low <= -limit and self.ci_high >= limit
 
 
 def weigh(results: list[Result]) -> tuple[list[float], float]:
@@ -338,12 +348,12 @@ def too_wide(pooled: Pooled | None, limits: Limits = AVERAGES) -> int:
     """The interval includes "no effect", or even both an important benefit and an important harm."""
     if pooled is None or pooled.sure:
         return 0
-    return 2 if pooled.ci_low <= -limits.important and pooled.ci_high >= limits.important else 1
+    return 2 if pooled.beyond(limits.important) else 1
 
 
-def imprecision(people: float, pooled: Pooled | None, limits: Limits = AVERAGES) -> int:
-    """Were there enough people?"""
-    return max(too_few(people, limits), too_wide(pooled, limits))
+def imprecision(people: float, pooled: Pooled | None, limits: Limits = AVERAGES, two_treatments: bool = False) -> int:
+    """Were there enough people? two_treatments: against each other, see step 6."""
+    return max(too_few(people, limits), (too_wide_for_two if two_treatments else too_wide)(pooled, limits))
 
 
 def reporting_bias(*signs: bool) -> int:
@@ -404,3 +414,35 @@ def link_direction(pooled: Pooled, contradicting: float = 0) -> str:
     if not pooled.sure:
         return "unclear"
     return "linked" if pooled.side > 0 else "opposite"
+
+
+# 6. Two treatments against each other -----------------------------------------------------------------------------------
+# Section 8c. Steps 1 to 5 hold here too. Three rules differ, because the question has two sides: what speaks for one of the
+# two speaks against the other. 1 stands for the first treatment, -1 for the second. Which one is named first changes nothing.
+
+
+def lean(pooled: Pooled, limits: Limits = AVERAGES) -> int:
+    """Which of the two all trials together favour. 0, neither: the difference hardly matters and may be chance.
+
+    Then the sign of the result means nothing, so no trial can contradict it. The trials contradict each other only if they
+    would do so whichever of the two came out ahead: use the smaller share of the people."""
+    return pooled.side if pooled.sure or abs(pooled.value) >= limits.relevant else 0
+
+
+def too_wide_for_two(pooled: Pooled | None, limits: Limits = AVERAGES) -> int:
+    """Instead of too_wide(). Two points as soon as the interval reaches past what hardly matters on both sides, because then
+    either of the two may be the better one. None if all of it hardly matters: that is an answer, too."""
+    if pooled is None or pooled.sure or pooled.within(limits.relevant):
+        return 0
+    return 2 if pooled.beyond(limits.relevant) else 1
+
+
+def did_better(tries: list[Pooled], contradicting: float = 0, limits: Limits = AVERAGES) -> str:
+    """Instead of direction(). "no_clear_difference" does not mean that the two are equally good."""
+    if inconsistency(contradicting):
+        return "mixed"
+    if all(p.within(limits.relevant) for p in tries):
+        return "about_the_same"
+    if holds(tries):
+        return "first" if tries[0].side > 0 else "second"
+    return "no_clear_difference"

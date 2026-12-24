@@ -1,6 +1,6 @@
 [project]
 name = "lookfacts-formula"
-version = "0.25"
+version = "0.33"
 description = "The LookFacts formula: from the numbers in single studies to a grade"
 readme = "README.md"
 requires-python = ">=3.12"
