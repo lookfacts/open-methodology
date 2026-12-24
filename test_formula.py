@@ -238,3 +238,47 @@ def test_direction(tries, contradicting, word):
 ])
 def test_link_direction(low, high, contradicting, word):
     assert formula.link_direction(Pooled((low + high) / 2, low, high, 0), contradicting) == word
+
+
+# 6. Two treatments against each other
+
+
+def turn(p):
+    """The same result with the other treatment named first."""
+    return Pooled(-p.value, -p.ci_high, -p.ci_low, p.i2)
+
+
+FIRST, CLOSE, EITHER = Pooled(0.5, 0.1, 0.9, 0), Pooled(0.05, -0.1, 0.15, 0), Pooled(0.1, -0.3, 0.5, 0)
+
+
+@pytest.mark.parametrize(("tries", "contradicting", "word"), [
+    ([FIRST], 0, "first"),
+    ([FIRST], 0.25, "mixed"),
+    ([FIRST, EITHER], 0, "no_clear_difference"),  # it must hold with every assumption
+    ([EITHER], 0, "no_clear_difference"),
+    ([CLOSE], 0, "about_the_same"),
+    ([CLOSE, EITHER], 0, "no_clear_difference"),
+    ([Pooled(0.1, 0.02, 0.18, 0)], 0, "about_the_same"),  # not chance, but too small to matter
+])
+def test_which_of_two_did_better_does_not_depend_on_which_is_named_first(tries, contradicting, word):
+    assert formula.did_better(tries, contradicting) == word
+    assert formula.did_better([turn(p) for p in tries], contradicting) == {"first": "second"}.get(word, word)
+
+
+@pytest.mark.parametrize(("low", "high", "points"), [
+    (0.1, 0.9, 0),
+    (-0.19, 0.19, 0),  # all of it hardly matters: about the same
+    (-0.1, 0.9, 1),  # no difference, or the first is better
+    (-0.2, 0.2, 2),  # either may be the better one
+])
+def test_an_interval_that_allows_both_answers_costs_two_points(low, high, points):
+    p = Pooled((low + high) / 2, low, high, 0)
+    assert formula.too_wide_for_two(p) == formula.too_wide_for_two(turn(p)) == points
+    assert formula.imprecision(1000, p, two_treatments=True) == points and formula.imprecision(300, p, two_treatments=True) == max(1, points)
+
+
+def test_a_ratio_of_1_1_is_too_close_to_choose_a_side():
+    at = lambda ratio, width: Pooled(log(ratio), log(ratio) - width, log(ratio) + width, 0)  # noqa: E731
+    assert [formula.lean(at(x, 1), formula.YES_NO) for x in (0.89, 0.91, 1.1, 1.12)] == [-1, 0, 0, 1]
+    assert formula.lean(at(1.1, 0.05), formula.YES_NO) == 1  # unless it is not chance
+    assert formula.too_wide_for_two(at(1, log(1.1)), formula.YES_NO) == 0 and formula.too_wide_for_two(at(1, log(1.12)), formula.YES_NO) == 2

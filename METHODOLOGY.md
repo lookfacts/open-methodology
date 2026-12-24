@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.31, draft, 22 December 2026.**
+**Version 0.33, 24 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -30,13 +30,14 @@ Wrinkles, scars, pigmentation, loose skin, cellulite and hair loss are all grade
 
 ## 1. What a grade means
 
-We grade three kinds of question:
+We grade four kinds of question:
 
 | Question | Example | Evidence used |
 |---|---|---|
 | **Does the treatment help?** | Does minoxidil regrow hair in male pattern hair loss? | Randomized trials |
 | **Does correcting a factor help, and for whom?** | Do iron tablets help hair in women with low ferritin? | Randomized trials in that group |
 | **Is a factor linked to the concern?** | Is low ferritin more common in women with hair loss? | Observational studies (section 8b) |
+| **Which of two treatments does more?** | Does a laser do more for acne scars than microneedling? | Randomized trials that compare the two directly (section 8c) |
 
 A grade says **how sure we can be of the answer**.
 
@@ -93,7 +94,7 @@ For each concern we fill in one card before reading any study. The code reads th
 | On the card | Rule |
 |---|---|
 | **Causes** | Each cause gets its own ranking. Causes that need a doctor get advice instead of a ranking. |
-| **Comparisons** | The same for all: alone against placebo, sham or nothing, and added to another treatment. Head-to-head trials are shown, not graded. |
+| **Comparisons** | The same for all: alone against placebo, sham or nothing, and added to another treatment. Trials of two treatments against each other never feed these grades. They get one of their own (section 8c). |
 | **Main outcome** | One, chosen in the order below. |
 | **Backup outcomes** | Used only when a trial does not report the main one. |
 | **Stand-in or visible** | Is the main outcome something people see, or a measured number that stands in for it, such as a hair count, skin thickness or moisture? |
@@ -222,7 +223,7 @@ For each factor we answer two questions:
   - Each pass answers include, exclude or "unclear fit" (section 2b).
   - If the two passes differ, a third pass reads the same text and both answers, then decides.
 - **Checks on exclusions:** the same full-text reading covers a random 10% of agreed exclusions. If that sample turns up a wrongly excluded eligible study, every exclusion with the same reason is read again.
-- **Human check:** no person screens records one by one. Before a page leaves draft, a person will compare the numbers behind every grade with the source. No page has passed this check yet.
+- **Human check:** no person screens records one by one.
 - **Limits:** the passes can share mistakes. Reading the full text and checking a sample of exclusions make up for part of that.
 - **Records kept:** every AI answer is stored with its date. A person's decision is never overwritten by a later AI run.
 - **Generous by design:** when the abstract does not allow a decision, the record goes on to full text. Missing an eligible study costs more than reading an extra one.
@@ -251,9 +252,8 @@ Where we disagree, the page says so and explains why, usually because newer tria
    Old agency reviews are scans. A computer turns them into text, and the reader checks every number on the picture of the page.
    If an interval is printed for another level than 95%, for example 98.33% because several doses were tested, we record the level and convert it.
 3. Code compares the passes fact by fact and searches the source text for every number and quoted passage. Where the passes differ, a third pass reads the source and proposes the answer. The points of disagreement, and any number the code could not find in the source, are stored with the study. In studies of linked factors, the readers also mark results whose printed numbers cannot all be right, for example a total outside its own subgroups. Such a result does not count before a person has looked at it.
-4. A person will check every number that feeds a grade against the source, starting with those points. Until then the grade is a draft.
-5. The language models only read. Differences between groups, pooled results, AMSTAR 2 ratings, overall risk of bias and grades are calculated by code.
-6. We record:
+4. The language models only read. Differences between groups, pooled results, AMSTAR 2 ratings, overall risk of bias and grades are calculated by code.
+5. We record:
    - Study design and number randomized
    - Population
    - Treatment and comparator
@@ -336,7 +336,7 @@ We do not add up points into a "quality score" per study.
 
 **Trials that agree on the direction but not on the size** lose no point. If one trial finds a small benefit and another a large one, both say that the treatment helps, and that is what the grade is about. The page shows the spread, because it makes the size less certain.
 
-**Two questions, two grades:** a treatment used alone against placebo, sham or nothing, and a treatment added to another one that both groups receive. Trials that compare two different treatments, or two ways of giving the same one, are shown but do not feed these grades.
+**Two questions, two grades:** a treatment used alone against placebo, sham or nothing, and a treatment added to another one that both groups receive. Trials that compare two different treatments, or two ways of giving the same one, are shown but do not feed these grades. Two treatments against each other are a question of their own (section 8c).
 
 **How much each trial weighs:** trials are not counted like votes. Each one weighs as much as its precision allows: many patients and little scatter give a narrow interval and more weight. One small trial with a spectacular result moves the pooled result little, and on its own it can never get more than a C.
 
@@ -404,10 +404,11 @@ We do not add up points into a "quality score" per study.
 | Threshold | Source |
 |---|---|
 | 800 patients, 240 for two points | Core GRADE, paper 2: 400 per group, and under 30% of that for two points. That many people are needed to find a small difference (0.2 standard deviations) reliably. |
-| 0.2 standard deviations for "may help" | IQWiG General Methods 8.0 uses 0.2 as the limit for a relevant difference. IQWiG asks that the whole interval lies beyond it. We use it only to choose between two words for an uncertain result. |
+| 0.2 standard deviations for "may help", and for "hardly matters" between two treatments (section 8c) | IQWiG General Methods 8.0 uses 0.2 as the limit for a relevant difference. IQWiG asks that the whole interval lies beyond it. For "may help" we do not ask that: there it only chooses between two words for an uncertain result. For "about the same" the whole interval has to lie within it. |
 | Risk ratio of 1.25 and 0.8 for an important difference | The usual limit of NICE. GRADE uses 1.25 and 0.75. 0.8 is the same distance as 1.25 the other way round (1 ÷ 1.25), so the answer does not depend on which group is named first. |
-| Risk ratio of 1.11 for "may help" | IQWiG General Methods 8.0, tables 3 and 4: for symptoms that are not serious, its smallest relevant effect is a risk ratio of 0.90 or 0.2 standard deviations. 1.11 is 0.90 the other way round. |
+| Risk ratio of 1.11 for "may help", and 0.90 to 1.11 for "hardly matters" between two treatments | IQWiG General Methods 8.0, tables 3 and 4: for symptoms that are not serious, its smallest relevant effect is a risk ratio of 0.90 or 0.2 standard deviations. 1.11 is 0.90 the other way round. |
 | 300 events | The GRADE handbook's rule of thumb. 90 is the same 30%. |
+| Three trials before two treatments get a grade, two before we call one of them easier to recover from (section 8c) | Ours. A single trial should not decide the answer. |
 | Same side of "no effect" | Core GRADE, paper 3: no point is lost if most trials are on one side of the threshold, even when I² is high. |
 | A quarter of the patients | Ours. Core GRADE says "a substantial proportion" and gives no number. |
 | I² above 50% | Ours, within the range the Cochrane Handbook calls moderate to substantial. Core GRADE judges the overlap of intervals by eye. |
@@ -548,10 +549,55 @@ This follows Core GRADE for studies without randomization.
 | Standard deviation more than twice the average | Ours. In our test, such an average told almost nothing. |
 | The limit that splits people most evenly | Ours. It is the most exact one, and choosing it needs no look at who has the problem. |
 
+## 8c. Two treatments against each other: the rules
+
+"Laser or needles?" Sections 8 and 8b cannot answer that. They ask whether a treatment does more than none. So a comparison of two treatments gets a grade of its own, on a page of its own. It never enters the ranking and never changes a grade from section 8.
+
+**The question:** which of the two does more for the main outcome on the card?
+
+**Which trials count:**
+- Randomized trials in which one group got the first treatment, one group got the second, and neither got anything else. The two "groups" may be two sides of the same face.
+- Not trials in which both groups also got the same third treatment. It can make the two look more alike than they are. The usual care around a session, such as a numbing cream before it or a soothing cream for the first days, is no treatment. A product used for weeks is one, if it is on our list or sold for the same problem.
+- Never two treatments that were each compared with a placebo, but not with each other. The people in those trials differ, so the result would say as much about the trials as about the treatments.
+- Numbers from the table of a guideline (section 6) are not used here.
+
+**From three trials on:** with one or two, we show the trials on the pages of the treatments and give no grade.
+
+**What is the same as in section 8:** which outcome counts, how numbers are read and pooled, the five checks, and the way from points to a letter. If the card names two shortest follow-ups, the longer one of the two treatments holds.
+
+**What differs**, because the question has two sides. "Hardly matters" means closer to no difference than 0.2 standard deviations, or for a yes/no outcome a risk ratio between 0.90 and 1.11:
+
+| Check | For two treatments |
+|---|---|
+| **Imprecision** | 2 points off as soon as the interval reaches past what hardly matters on both sides, because then either of the two may be the better one. In section 8 that takes an important benefit and an important harm. No point for the interval if all of it hardly matters: that is an answer, too. |
+| **Inconsistency** | The same test. But if all trials together favour neither of the two, because the difference hardly matters and may be chance, then no trial can be on the "other side". The trials contradict each other only if at least a quarter of the people are in trials that found the first one better, and another quarter in trials that found the second one better. |
+| **Indirectness** | "Only measured, seen by nobody" is asked about the treatment that did better. |
+
+**The answers.** The first one that fits counts:
+
+| Answer | When |
+|---|---|
+| **Trials contradict each other** | The check for inconsistency took a point. |
+| **Cannot tell yet** | No trial prints a difference for this outcome that we can use. |
+| **About the same** | All of the interval hardly matters, also with the other values that we try for our assumptions. |
+| **One did better** | The 95% interval excludes "no difference", also with those other values. With grade D we add "but not certain". |
+| **No clear difference** | Everything else. The trials cannot tell the two apart. This does not mean that they are equally good, and not that both work. The page says so every time. |
+
+Unlike in section 2, there is no "may do more" here. Which treatment is named first changes nothing.
+
+**What each trial found** stands next to its title. It comes from its numbers if we can use them, otherwise from its words. If its numbers and its own test of the same result do not agree, we write "no clear difference". The answer above comes from all numbers together, never from counting the trials.
+
+**Recovery and side effects** stand next to the answer, from the same trials, without a grade:
+- For every sign, such as redness, crusts or dark spots, we take what the trial says about the difference. If it only prints how many people had the sign, we compare the two shares as in section 8. A sign that nobody had, or that everybody had after both treatments, says nothing.
+- We call one treatment easier to recover from only if at least two trials report a shorter recovery or fewer side effects after it, and no trial reports the opposite for any sign. "No clear difference" needs two trials as well. Otherwise the page says how many trials found what.
+- Pain, burning and bleeding belong to the session itself. They are shown, but they are not part of the recovery.
+- A table side by side takes its numbers from one trial, the one that prints the most of them. Numbers from different trials do not belong in one row, because the people and the devices differ. A note under the table says what the same trial reports without numbers, and what other trials found and this one did not.
+- We never count how many rows a treatment "wins". Two more days of redness do not weigh as much as a scar.
+
 ## 9. Durability, downtime and cost
 
 - **Durability:** how long the effect lasts. For many treatments the honest answer is "only while you keep using it" or "until it wears off", and we say so.
-- **Downtime:** taken from trials where reported, otherwise from regulatory documents or professional guidance, with the source named.
+- **Downtime:** taken from trials where reported, otherwise from regulatory documents or professional guidance, with the source named. How we compare the recovery after two treatments: section 8c.
 - **Cost:** shown only with a source, country and date.
 - **Prescription-only medicines:** where local rules require, cost is not shown.
 
@@ -564,7 +610,7 @@ This follows Core GRADE for studies without randomization.
 
 ## 11. Corrections
 
-- **Changes:** every change to a grade, number or claim is listed in the public corrections log, with its date, what changed and why.
+- **Changes:** every changed grade and every corrected error is listed in the public corrections log, with its date and the reason.
 - **Reporting errors:** readers can report errors.
 
 ## 12. Use of AI
@@ -572,13 +618,34 @@ This follows Core GRADE for studies without randomization.
 - **Where we use it:** language models help search, screen and extract data, and draft most of the text on the site.
 - **Which models:** two different AI models read every new study, and a third reading settles what differs. From time to time we check the data again with other or newer models.
 - **What it never does:** set a grade. Grades are calculated by the rules in section 8.
-- **Human check:** before a page leaves draft, a person will compare the numbers behind every grade with the source.
+- **Human check:** a person reads every page before it goes online. This is not a check of every number against its source.
 
 ## How these rules developed
 
 When a rule decides a result, we do not settle it by habit. We look up how the main institutions handle the same problem today, compare their answers, test the options on numbers, and write down what we chose and what we turned down. Often the answer is that nothing changes, and we write that down too. Every three months we check whether the sources have changed. The newest question stands first.
 
 The dates are those of the sources. The site opened on 16 December 2026. Everything up to version 0.17 was settled before that. Later changes carry their own date in the change log.
+
+### Which of two treatments does more?
+
+"Laser or needles?" is what many people want to know. Until now we showed the trials that compare two treatments, but gave no grade for the comparison.
+
+- `Nov 2026` **[Cochrane Handbook, chapter 15](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15)**: if the interval is wide and includes no difference, it is wrong to say that there is none (15.6.4). Whoever says that one treatment may be better has to add that the other one may be, too.
+- `Oct 2019` **[Cochrane Handbook, chapter 11](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-11)**: two treatments that were each compared with a third one, but not with each other, were never assigned by chance against each other. Such an indirect comparison is an observation, even if every trial is randomized (11.2.2).
+- `Dec 2025` **[IQWiG General Methods 8.0](https://www.iqwig.de/methoden/general-methods_version-8-0.pdf)**: a result that is not significant does not show that two treatments are equal (10.3.2). For that, the whole interval has to lie in a range of differences that do not matter, and the range has to be fixed beforehand (10.3.5). Comparing results from different trials without any adjustment is rejected (10.3.8).
+- `Dec 2026` **[NICE guidelines manual, chapter 6](https://www.nice.org.uk/process/pmg20/chapter/reviewing-evidence)**: if no meaningful difference was found, say whether the two are equal or whether nobody can tell. Counting trials like votes is not an acceptable summary (6.5).
+- `Apr 2025` **[Core GRADE, paper 2](https://doi.org/10.1136/bmj-2024-081904)**: if an effect is too small to matter, rate how sure we are of "little to no effect". Take two levels off if the interval includes both an important benefit and an important harm.
+- `Abstract only` Core GRADE, paper 5 (BMJ 2025), and GRADE guidelines, paper 8 (2011): treatments that were never compared directly lose one or two levels.
+
+- `Our test` Our data hold 226 pairs of treatments that at least one trial compared directly, and 21 pairs with three trials or more. We tried the rules on these 21.
+  - Naming the two in the other order gives the same letter and the same answer every time.
+  - With the limit of section 8 for two points (0.5 standard deviations on both sides), three pairs get a better letter. Two of them would be "B, no clear difference", although the interval of one runs from −0.27 to +1.01. That reads like proof that the two are equal.
+  - In two pairs the trials together show a difference of about zero. Taking the sign of such a number seriously would have made the trials "contradict each other".
+  - "May do more", as in section 2, would have appeared in five pairs. In all five, most of the people were in trials that found no clear difference.
+- `What we chose` Section 8c: direct comparisons only, three trials or more, the limit of 0.2 standard deviations on both sides, and "no clear difference" always with the sentence that this does not mean equally good.
+- `Turned down` Comparing two grades against placebo. "May do more". Trials in which both groups also got a third treatment: it would add one pair to the 21. A score for how many rows of a table a treatment wins.
+- `Weak point` We knew the results of these trials when we wrote the rules, and we tried several versions. The limit of three trials is ours. "About the same" has not been reached by any pair yet. One trial of two lasers prints two ratings, and only one of them shows a difference. We count the one that the paper names first, a rule from before we read it. With the other one, "no clear difference" with grade C would become "trials contradict each other" with grade D. That C also rests on a trial that does not say how many people took part and so counts as 0. With 19 people or more, it would be a D.
+- `Effect` First grades of five pairs, all for acne scars: one C and four D. A fractional laser did better than platelet-rich plasma, but that is not certain. In the other four there is no clear difference. No grade of a single treatment has changed.
 
 ### What if a paper does not say how many people were randomized?
 

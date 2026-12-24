@@ -91,6 +91,10 @@ Nobody can be assigned by lot to smoke or to have low iron. For questions such a
 
 Points are added only if none of the five checks took one off. A link is not proof of cause. See [section 8b](METHODOLOGY.md#8b-linked-factors-the-rules).
 
+### Two treatments against each other
+
+"Laser or needles?" gets a grade of its own, from randomized trials that compare the two directly, three or more. The five checks stay the same. What differs: an interval that leaves room for either of the two to be better costs two points, and "no clear difference" never means that they are equally good. See [section 8c](METHODOLOGY.md#8c-two-treatments-against-each-other-the-rules).
+
 ## The formula as code
 
 [lookfacts_formula.py](lookfacts_formula.py) holds all the calculations, from the numbers in single studies to the letter. Every grade on lookfacts.com is calculated with this file. It is plain Python and needs nothing else installed. The example above looks like this:
