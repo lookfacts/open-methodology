@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.33, 24 December 2026.**
+**Version 0.33.1, 25 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -376,7 +376,7 @@ We do not add up points into a "quality score" per study.
   - **Nobody improved in one group:** no ratio can be calculated from zero, so half a person is added to every number. A trial where nobody improved in either group adds no numbers.
   - **Results for groups of different people** in one trial, such as mild and severe cases, are added up.
   - **Limits:** an important benefit is a risk ratio of 1.25 or more, an important harm one of 0.8 or less. "May help, not certain" needs at least 1.11. For imprecision we count the people who improved, in both groups together.
-  - **Averages and shares are never pooled together.** If the main outcome is a share, a trial that prints only averages counts in words. If no trial prints a share, the averages are pooled, and the grade loses a point because the main outcome is missing.
+  - **Averages and shares are never pooled together.** If the main outcome is a share, a trial that prints only averages counts in words. If no trial prints a share, the averages are pooled, and the grade loses a point because the main outcome is missing. A trial that names the main outcome only in words does not change that.
   - **In plain numbers:** the page also shows how many more people out of 100 improved. For the pooled result we start from the middle one of the shares that improved without the treatment.
   - **When we wrote this:** the risk ratio and the number of people needed stood here before we read any study that needs them. The details above were added on 19 December 2026, after the papers on double chin and under-eye bags had been read.
 - **A difference printed only as an interval:** some papers print the average of each group and the interval of the difference, but not the difference itself. Then the averages give the difference and the interval gives only its error. If the averages are missing too, we take the middle of the interval.
