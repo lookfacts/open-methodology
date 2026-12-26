@@ -642,7 +642,7 @@ In a trial of a collagen drink for wide pores with 50 people (Chang and colleagu
 - `What we chose` One more try, as for our other assumptions: it can change the words, never the letter or the numbers shown. We take the smallest error that still fits "not significant", so the rule is as mild as it can be.
 - `Turned down` Saying "no clear benefit" as soon as a paper finds nothing significant: small trials miss real effects, and the numbers do favour the treatment. Using the wider interval for the result itself: the real p is not known, so we would show a number that nobody measured. Believing the paper whenever it reports a better result: 22 answers would then sound surer than our numbers are.
 - `Weak point` We knew the result: the rule began with this one trial. A paper can also test something else than we compare, for example final values instead of changes, or several results at once with a stricter limit. We cannot always tell.
-- `Effect` No letter. One answer changes: collagen powders and drinks for wide pores. It would have become "smaller pores, but not certain" with the newly read trials, and is now "may help, not certain".
+- `Effect` No letter. When we tested the rule, one answer changed: collagen powders and drinks for wide pores, from "smaller pores, but not certain" to "may help, not certain". Later the same day we read one more trial in full. With it, the trials together exclude no effect either way, so the page says "smaller pores, but not certain". On the day the rule went online, it changed no answer.
 
 ### Which of two treatments does more?
 
