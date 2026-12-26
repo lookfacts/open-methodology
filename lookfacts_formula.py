@@ -65,6 +65,7 @@ YES_NO = Limits(log(RELEVANT_RATIO), log(IMPORTANT_RATIO), ENOUGH_EVENTS, FAR_TO
 CORRELATION, OTHER_CORRELATIONS = 0.5, (0.4, 0.8)  # between the start and the end
 OTHER_SPREADS = (0.75, 1.25)  # times the common spread of a scale
 FEWEST_ANALYSED = 0.7  # share of the people randomized
+NOT_SIGNIFICANT = 0.051  # the smallest p that a paper still calls "not significant"
 
 # Numbers of a trial that we take from the table of a guideline or review, because we cannot read the trial itself.
 ROWS_TO_CHECK, MOST_WRONG = 10, 1 / 3  # rows we can compare with numbers of our own, and how many of them may be wrong
@@ -86,6 +87,12 @@ def error_from_interval(low: float, high: float, percent: float = 95) -> float:
 
 def error_from_p(difference: float, p: float) -> float:
     return abs(difference) / NormalDist().inv_cdf(1 - p / 2)
+
+
+def error_by_own_test(difference: float, error: float) -> float:
+    """The error that we worked out, or a larger one if the paper's own test found no significant difference: then the interval
+    of the trial has to include "no effect". One more try for direction(), never the result itself, so it cannot change a letter."""
+    return max(error, error_from_p(difference, NOT_SIGNIFICANT))
 
 
 def spread_from_error(error: float, n: float) -> float:

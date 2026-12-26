@@ -32,6 +32,21 @@ def test_a_p_value_of_5_percent_lies_1_96_errors_from_zero():
     assert 10 / formula.error_from_p(10, 0.05) == close(1.96, abs=0.001)
 
 
+def test_no_significant_difference_in_the_paper_means_that_the_interval_includes_no_effect():
+    """Pores, 25 women against 25: 0.2 less with an error of 0.059 looks sure, but the paper marks it as not significant."""
+    assert Result(0.2, 0.059).interval[0] > 0
+    for difference in (0.2, -0.2):
+        low, high = Result(difference, formula.error_by_own_test(difference, 0.059)).interval
+        assert low < 0 < high
+    assert formula.error_by_own_test(0.2, 0.15) == 0.15  # already unsure: nothing changes
+
+
+def test_a_benefit_that_the_own_test_does_not_confirm_may_help():
+    ours, by_own_test = (pool([Result(0.94, error)]) for error in (0.28, formula.error_by_own_test(0.94, 0.28)))
+    assert formula.direction([ours]) == "benefit"
+    assert formula.direction([ours, by_own_test]) == "possible_benefit"
+
+
 @pytest.mark.parametrize(("correlation", "spread"), [(0, 28.28), (0.5, 20), (1, 0)])
 def test_the_closer_start_and_end_go_together_the_less_gains_differ(correlation, spread):
     assert formula.spread_of_gain(20, 20, correlation) == close(spread, abs=0.01)

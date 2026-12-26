@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.33.1, 25 December 2026.**
+**Version 0.34, 26 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -62,7 +62,7 @@ GRADE stands for Grading of Recommendations, Assessment, Development and Evaluat
 Each grade comes with a direction:
 
 - **Benefit**: the treatment did better than the control on the main outcome, and the 95% confidence interval excludes "no effect".
-- **May help, not certain**: the trials together favour the treatment by at least 0.2 standard deviations (for a yes/no outcome, a risk ratio of at least 1.11), but the interval includes "no effect", or it no longer excludes it when we try other values for what we had to assume (section 8).
+- **May help, not certain**: the trials together favour the treatment by at least 0.2 standard deviations (for a yes/no outcome, a risk ratio of at least 1.11), but the interval includes "no effect", or it no longer excludes it when we try other values for what we had to assume, or when we go by the trials' own tests (section 8).
 - **No clear benefit**: the interval includes "no effect", and the trials together do not favour the treatment by even that much.
 - **Harm**: the treatment did worse than the control.
 - With grade D, the words for a benefit or a harm also say "but not certain".
@@ -364,6 +364,7 @@ We do not add up points into a "quality score" per study.
   - **Trials on other scales**, such as percent or an area that the paper does not state, are divided by their own spread, with Hedges' correction for small samples.
   - **The check:** every grade is repeated with a spread a quarter smaller and a quarter larger. A letter must not change; a test makes sure of that.
   - **The same for our other assumptions:** we repeat every grade with a correlation of 0.4 and 0.8 instead of 0.5, and with 70% of the people where the number randomized stands in. We call a result a benefit or harm only if its interval excludes no effect every time. "May help, not certain" needs at least 0.2 standard deviations every time.
+  - **The papers' own tests:** a paper may say that it found no significant difference, while the interval that we worked out from its averages excludes no effect. Then we repeat the result with an interval for this trial that just includes no effect. If the trials together no longer exclude it either, we say "may help, not certain" instead of a benefit. The letter stays the same. An interval or an exact p value that the paper prints is its own word already, so it is never widened.
 - **Difference in the unit itself:** for hair loss, hairs per cm² are pooled separately, only when at least three trials report them. With two, we show both results.
 - **The interval around the pooled result:** from three trials on we use the Hartung-Knapp interval, never narrower than the ordinary one. With exactly three it can still be too wide, and the Cochrane Handbook would allow the ordinary one if all three point the same way. We stay with the wider one, because that is the more cautious choice.
 - **Exactly two trials:** we use the ordinary interval. Hartung-Knapp multiplies the error by 12.7 here instead of 2, so two good trials that each find a benefit can end as "no clear benefit".
@@ -397,7 +398,7 @@ We do not add up points into a "quality score" per study.
 - **Trials that mixed causes**, for example men and women, without separate results count for both causes. If they hold over half of the patients, that is one indirectness problem. A trial that we read for two problems, for example skin and nails, gives each problem only its own results. Having a cause in each of them does not make it a mix.
 - **Unpublished trials:** a registered trial without results lowers the grade only if it asks the same question. We judge each one and keep the reason.
 - **Trials we cannot read:** a published trial with neither an abstract nor a free copy is judged from its title. If it asks the graded question, the page says that it exists and that we have not read it. It never changes a grade. If it is the only trial of the question, we give no grade and do not say "No RCTs".
-- **Direction:** benefit or harm when the 95% interval excludes zero, also with the other values that we try for our assumptions. Mixed when trials with at least a quarter of the patients contradict the overall result. Otherwise "may help" from 0.2 standard deviations on, and no clear benefit below that (section 2). If no trial gives usable numbers, the page says "Cannot tell yet" instead, because "no clear benefit" would sound like a tested result.
+- **Direction:** benefit or harm when the 95% interval excludes zero, also with the other values that we try for our assumptions and with the papers' own tests. Mixed when trials with at least a quarter of the patients contradict the overall result. Otherwise "may help" from 0.2 standard deviations on, and no clear benefit below that (section 2). If no trial gives usable numbers, the page says "Cannot tell yet" instead, because "no clear benefit" would sound like a tested result.
 
 **Where the thresholds come from:**
 
@@ -625,6 +626,23 @@ Unlike in section 2, there is no "may do more" here. Which treatment is named fi
 When a rule decides a result, we do not settle it by habit. We look up how the main institutions handle the same problem today, compare their answers, test the options on numbers, and write down what we chose and what we turned down. Often the answer is that nothing changes, and we write that down too. Every three months we check whether the sources have changed. The newest question stands first.
 
 The dates are those of the sources. The site opened on 16 December 2026. Everything up to version 0.17 was settled before that. Later changes carry their own date in the change log.
+
+### What if our numbers and the paper's own test disagree?
+
+In a trial of a collagen drink for wide pores with 50 people (Chang and colleagues, 2021), the table marks the difference from placebo as not significant. The paper prints averages, but not how much the changes vary, so we work out the interval ourselves. Ours excludes no effect. The page would have said "smaller pores", although the trial itself does not claim that.
+
+- `Aug 2023` **[Cochrane Handbook, chapter 6](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06)**: if a paper prints only "p < 0.05", take p = 0.05 as a cautious choice. For "not significant" it says that this is not a solution (6.5.2.3). If a spread had to be filled in, test what other values change (6.5.2.7).
+- `Nov 2026` **[Cochrane Handbook, chapter 10](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10)**: repeat the result with other choices wherever a decision was unclear, for example where a spread is missing (10.14).
+- `Nov 2026` **[Cochrane Handbook, chapter 15](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15)**: "no evidence of an effect" is not "evidence of no effect". Do not divide results into significant and not significant (15.3.2 and 15.6.4).
+- `Mar 2020` **[GRADE guidelines, paper 26](https://doi.org/10.1016/j.jclinepi.2019.10.014)**: the wording follows the best estimate and the certainty, for example "may increase".
+- `Dec 2025` **IQWiG General Methods 8.0** and `Dec 2026` **[NICE guidelines manual, chapter 6](https://www.nice.org.uk/process/pmg20/chapter/reviewing-evidence)**: we found no rule for this case.
+
+- `Our test` We looked at all 472 trial results with numbers behind our 519 grades. In 4 of them the paper reports no significant difference and our interval excludes no effect. With the rule, one answer changes. In the other three, more trials or a wide interval had already decided it.
+- `The other way round` In 36 of the 472 the paper reports a better result, but our interval includes no effect. Most of these answers already say "may help, not certain". So now both kinds of disagreement usually end with the same words.
+- `What we chose` One more try, as for our other assumptions: it can change the words, never the letter or the numbers shown. We take the smallest error that still fits "not significant", so the rule is as mild as it can be.
+- `Turned down` Saying "no clear benefit" as soon as a paper finds nothing significant: small trials miss real effects, and the numbers do favour the treatment. Using the wider interval for the result itself: the real p is not known, so we would show a number that nobody measured. Believing the paper whenever it reports a better result: 22 answers would then sound surer than our numbers are.
+- `Weak point` We knew the result: the rule began with this one trial. A paper can also test something else than we compare, for example final values instead of changes, or several results at once with a stricter limit. We cannot always tell.
+- `Effect` No letter. One answer changes: collagen powders and drinks for wide pores. It would have become "smaller pores, but not certain" with the newly read trials, and is now "may help, not certain".
 
 ### Which of two treatments does more?
 
