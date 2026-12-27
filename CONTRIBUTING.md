@@ -35,6 +35,8 @@ uv run mypy
 uv run pytest
 ```
 
+GitHub runs the same checks on every pull request.
+
 ## What is not up for change
 
 - Nobody can pay for a change.
