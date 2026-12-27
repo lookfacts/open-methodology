@@ -12,4 +12,4 @@
 **Your interests** (work for, own or get money from a company or clinic that this could affect, or "none")
 
 
-By opening this pull request I agree that my text is published under CC BY 4.0.
+By opening this pull request I agree that my text is published under CC BY 4.0 and my code under the MIT licence.

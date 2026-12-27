@@ -1,12 +1,38 @@
 [project]
 name = "lookfacts-formula"
-version = "0.34"
+version = "0.34.1"
 description = "The LookFacts formula: from the numbers in single studies to a grade"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE-CODE"]
+authors = [{ name = "LookFacts", email = "contact@lookfacts.com" }]
+keywords = ["evidence-based-medicine", "grade", "meta-analysis", "systematic-review"]
+dependencies = [] # nothing but Python itself, so that anybody can run it
+
+[project.urls]
+Homepage = "https://lookfacts.com/methodology/"
+Repository = "https://github.com/lookfacts/open-methodology"
+
+[dependency-groups]
+dev = ["mypy>=2.5", "pytest>=9.2", "ruff>=0.17.8"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+addopts = ["--doctest-modules"] # the example at the top of the formula is a test, too
+
+[tool.mypy]
+files = ["lookfacts_formula.py"]
+strict = true
+
+[tool.ruff.lint]
+select = ["B", "C4", "D", "E", "F", "I", "N", "PT", "RUF", "SIM", "UP", "W"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"test_formula.py" = ["D103"] # the name of a test says what it checks
