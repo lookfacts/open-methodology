@@ -1,5 +1,7 @@
 # LookFacts Open Methodology
 
+[![Tests](https://github.com/lookfacts/open-methodology/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/lookfacts/open-methodology/actions/workflows/tests.yml)
+
 The rules behind every grade on [lookfacts.com](https://lookfacts.com). Read them, test them, propose something better.
 
 LookFacts grades the research on aesthetic treatments from A to D. Fixed rules turn the evidence into a letter, so the same data always gives the same grade. A grade says **how sure we can be of the answer**. It does not say how well a treatment works, and it is not medical advice.
