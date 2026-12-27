@@ -477,16 +477,64 @@ def _t_area_below(t: float, df: int) -> float:
 # them. Every share is a share of the people, from 0 to 1.
 
 
-def risk_of_bias(doubtful: float, high: float = 0, high_unblinded: float = 0) -> int:
+def risk_of_bias(
+    doubtful: float,
+    high: float = 0,
+    high_unblinded: float = 0,
+    sounder_are_enough: bool = False,
+) -> int:
     """Could the studies be misleading?
 
     The shares in studies at high or unclear risk, at high risk, and at high risk
     without blinding. Observational studies lose one point at most, so for them only the
-    first counts.
+    first counts. `sounder_are_enough`: see sounder_suffice().
     """
+    if sounder_are_enough:
+        return 0
     if high > MOST and high_unblinded > MOST:
         return 2
     return 1 if doubtful > MOST else 0
+
+
+def sounder_suffice(
+    sounder: list[Pooled],
+    together: list[Pooled],
+    doubtful: Pooled | None,
+    points_off: dict[str, int],
+    points_off_together: dict[str, int],
+) -> bool:
+    """Would the sounder trials do on their own? Then doubtful ones cost no point.
+
+    Sounder: at low risk of bias or with some concerns. Doubtful: at high or unclear
+    risk. A good answer should not get a worse grade because weaker trials that find the
+    same stand next to it (IQWiG General Methods 8.0, section 3.1.4).
+
+    `sounder`, `together`: the result, then the same with every other assumption, as for
+    direction(). `doubtful`: None if none of them has usable numbers. `points_off`: what
+    the sounder trials alone lose, by question. `points_off_together`: what all trials
+    lose, by question.
+    """
+    if not sounder or not together:
+        return False
+    same_answer = (
+        holds(sounder) and holds(together) and sounder[0].side == together[0].side
+    )
+    if not same_answer or points_off_together.get("inconsistency", 0):
+        return False
+    if doubtful is not None and differ(sounder[0], doubtful):
+        return False
+
+    # Enough people of their own, and no other weakness that the doubtful ones hide.
+    others = sum(n for name, n in points_off_together.items() if name != "risk_of_bias")
+    return not points_off.get("imprecision", 0) and sum(points_off.values()) <= others
+
+
+def differ(one: Pooled, other: Pooled) -> bool:
+    """Do two groups of studies differ by more than chance?"""
+    results = [
+        Result(p.value, error_from_interval(p.ci_low, p.ci_high)) for p in (one, other)
+    ]
+    return weigh(results)[1] > BEYOND_CHANCE
 
 
 def inconsistency(contradicting: float) -> int:
