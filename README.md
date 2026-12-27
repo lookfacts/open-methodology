@@ -11,16 +11,16 @@ LookFacts grades the research on aesthetic treatments from A to D. Fixed rules t
 Randomized trials start with 4 points. Five checks can take points off. The result never goes below 1.
 
 ```math
-\text{score} = \max\bigl(1,\; 4 - (B + C + D + P + R)\bigr)
+\text{score} = \max\bigl(1,\; 4 - \text{points off}\bigr)
 ```
 
-| | Check | Question | Takes 1 point off when… | Takes 2 points off when… |
-|---|---|---|---|---|
-| **B** | Risk of bias | Could the trials be misleading? | over half of the patients are in trials at high or unclear risk | most patients are in high-risk trials **and** the main outcome was judged without blinding |
-| **C** | Inconsistency | Do the trials contradict each other? | trials with at least a quarter of the patients contradict the overall result | never |
-| **D** | Indirectness | Do they answer this very question? | one of these is true: the main outcome is missing, the benefit was measured but nobody saw it, most patients were followed for too short a time, most patients are in trials that mixed causes | two or more of these are true |
-| **P** | Imprecision | Were there enough people? | fewer than 800 patients, or the interval includes "no effect" | fewer than 240 patients, or the interval includes both an important benefit and an important harm |
-| **R** | Reporting bias | Could results be missing? | all trials are small and most patients are in trials paid for by the maker, or registered trials were never published, or small trials report bigger effects | never |
+| Check | Question | Takes 1 point off when… | Takes 2 points off when… |
+|---|---|---|---|
+| **Risk of bias** | Could the trials be misleading? | over half of the patients are in trials at high or unclear risk | most patients are in high-risk trials **and** the main outcome was judged without blinding |
+| **Inconsistency** | Do the trials contradict each other? | trials with at least a quarter of the patients contradict the overall result | never |
+| **Indirectness** | Do they answer this very question? | one of these is true: the main outcome is missing, the benefit was measured but nobody saw it, most patients were followed for too short a time, most patients are in trials that mixed causes | two or more of these are true |
+| **Imprecision** | Were there enough people? | fewer than 800 patients, or the interval includes "no effect" | fewer than 240 patients, or the interval includes both an important benefit and an important harm |
+| **Reporting bias** | Could results be missing? | all trials are small and most patients are in trials paid for by the maker, or registered trials were never published, or small trials report bigger effects | never |
 
 This table is a summary. The exact wording, the limits for yes/no outcomes and the source of every threshold are in [section 8](METHODOLOGY.md#8-from-evidence-to-grade-the-rules).
 
@@ -70,7 +70,7 @@ Five trials with 600 patients compare a treatment with placebo.
 | Check | What we find | Points |
 |---|---|---|
 | Start | Randomized trials | 4 |
-| Risk of bias | 70% of the patients are in trials at high or unclear risk | −1 |
+| Risk of bias | Three trials with 60% of the patients are at high or unclear risk | −1 |
 | Inconsistency | All five trials point the same way | 0 |
 | Indirectness | Right outcome, long enough, one cause | 0 |
 | Imprecision | 600 patients, fewer than 800 | −1 |
@@ -79,7 +79,7 @@ Five trials with 600 patients compare a treatment with placebo.
 
 ### The direction stands apart
 
-A grade always comes with a direction: benefit, may help, no clear benefit, harm, or mixed. So a treatment can have grade A and "no clear benefit". That means we are fairly sure it does not work. See [section 2](METHODOLOGY.md#2-direction-of-effect-is-separate-from-the-grade).
+A grade always comes with a direction: benefit, may help, no clear benefit, harm, or mixed. The grade says how sure we can be, the direction says of what. See [section 2](METHODOLOGY.md#2-direction-of-effect-is-separate-from-the-grade).
 
 ### Linked factors
 
@@ -97,19 +97,39 @@ Points are added only if none of the five checks took one off. A link is not pro
 
 ## The formula as code
 
-[lookfacts_formula.py](lookfacts_formula.py) holds all the calculations, from the numbers in single studies to the letter. Every grade on lookfacts.com is calculated with this file. It is plain Python and needs nothing else installed. The example above looks like this:
+[lookfacts_formula.py](lookfacts_formula.py) holds the formulas and the limits that turn the numbers in single studies into a letter. Every grade on lookfacts.com is calculated with this file. It needs Python 3.12 or newer and nothing else. The example above looks like this:
 
 ```python
-from lookfacts_formula import *
+import lookfacts_formula as formula
 
-error = error_of_difference(20, 60, 20, 60)  # people differ by 20 hairs, 60 in each group
-result = pool([standardized(gain, error, spread=20) for gain in (9, 12, 8, 11, 10)])  # five trials
+# Five trials of 60 + 60 people count hairs. People differ by 20 hairs.
+error = formula.error_of_difference(20, 60, 20, 60)
+trials = [formula.standardized(gain, error, spread=20) for gain in (9, 12, 8, 11, 10)]
+result = formula.pool(trials)
 
-off = risk_of_bias(doubtful=0.7) + inconsistency(0) + indirectness(0) + imprecision(600, result) + reporting_bias(False)
-grade(off), direction([result])  # ('C', 'benefit')
+points_off = (
+    formula.risk_of_bias(doubtful=0.6)
+    + formula.inconsistency(contradicting=0)
+    + formula.indirectness(problems=0)
+    + formula.imprecision(people=600, pooled=result)
+    + formula.reporting_bias(False)
+)
+print(formula.grade(points_off), formula.direction([result]))  # C benefit
 ```
 
-How we choose the numbers from a paper is not part of the code. The rules for that are in [METHODOLOGY.md](METHODOLOGY.md). `python -m pytest` runs the [tests](test_formula.py).
+This code does not choose the numbers from a paper, and it does not count the patients for each check. The rules for both are in [METHODOLOGY.md](METHODOLOGY.md).
+
+### Run it yourself
+
+With [uv](https://docs.astral.sh/uv/) installed, this downloads the code and runs the [tests](test_formula.py):
+
+```bash
+git clone https://github.com/lookfacts/open-methodology
+cd open-methodology
+uv run pytest
+```
+
+The tests cover every line of the formula. One of them pools 13 trials of the tuberculosis vaccine, a textbook example, and has to get the same numbers as other statistics software.
 
 ## Where the rules come from
 

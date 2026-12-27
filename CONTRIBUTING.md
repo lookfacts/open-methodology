@@ -22,6 +22,19 @@ Small things, such as a typo or a dead link, need none of this.
 - **The same goes for us:** every change we make to the calculation is opened here as a pull request.
 - **The final decision is ours.** LookFacts answers for its grades, so LookFacts decides.
 
+## Working on the code
+
+The formulas and the limits stand in one file, [lookfacts_formula.py](lookfacts_formula.py), so that anybody can read the calculation from top to bottom. It uses nothing but Python itself. Names are plain words; the top of the file says what they are called in statistics. A new formula comes with its source and a test.
+
+You need [uv](https://docs.astral.sh/uv/). These four checks have to pass:
+
+```bash
+uv run ruff check
+uv run ruff format --check
+uv run mypy
+uv run pytest
+```
+
 ## What is not up for change
 
 - Nobody can pay for a change.
