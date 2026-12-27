@@ -1,6 +1,6 @@
 # Open Methodology: how we grade evidence
 
-**Version 0.34, 26 December 2026.**
+**Version 0.35, 27 December 2026.**
 
 We did not invent a new system. Every step uses an established, published tool:
 
@@ -336,6 +336,14 @@ We do not add up points into a "quality score" per study.
 
 **Trials that agree on the direction but not on the size** lose no point. If one trial finds a small benefit and another a large one, both say that the treatment helps, and that is what the grade is about. The page shows the spread, because it makes the size less certain.
 
+**Weaker trials next to sounder ones** cost no point for risk of bias if the sounder trials are enough alone. Sounder means a low risk of bias or some concerns. All of this must be true:
+- The sounder trials alone find a benefit, or a harm, for sure: the interval excludes no effect, also with the other values that we try for our assumptions. All trials together find the same.
+- The sounder trials alone have enough people. They lose no point for imprecision.
+- They do not differ from the weaker trials by more than chance (I² of the two groups of trials not above 50%), and the check for inconsistency takes no point.
+- Alone they would get at least the letter that the treatment gets this way.
+
+The other four checks still look at all trials. If no point is taken for this reason, the page says so.
+
 **Two questions, two grades:** a treatment used alone against placebo, sham or nothing, and a treatment added to another one that both groups receive. Trials that compare two different treatments, or two ways of giving the same one, are shown but do not feed these grades. Two treatments against each other are a question of their own (section 8c).
 
 **How much each trial weighs:** trials are not counted like votes. Each one weighs as much as its precision allows: many patients and little scatter give a narrow interval and more weight. One small trial with a spectacular result moves the pooled result little, and on its own it can never get more than a C.
@@ -427,7 +435,7 @@ We do not add up points into a "quality score" per study.
 | Experts judge each problem and explain it | Fixed rules run by code | The same data must always give the same grade. |
 | Looks at the number of patients only when the effect is large | Always | Most trials in aesthetic medicine are small, and early results of small trials often do not hold. |
 | Trials at high risk of bias must hold about 55 to 65% of the weight | Over half of the patients, and "unclear" counts as high | Stricter. Old trials are often free to read only as an abstract. |
-| If good and poor trials agree, no point is lost for bias | The point is lost anyway | Stricter and simpler. |
+| If good and poor trials agree, no point is lost for bias | Only if the good trials would be enough alone | Stricter. With few people, trials seem to agree even if they do not. |
 | Judges measured averages in their own unit | Standardized difference | Trials use different scales. |
 
 **Score to grade:**
@@ -626,6 +634,22 @@ Unlike in section 2, there is no "may do more" here. Which treatment is named fi
 When a rule decides a result, we do not settle it by habit. We look up how the main institutions handle the same problem today, compare their answers, test the options on numbers, and write down what we chose and what we turned down. Often the answer is that nothing changes, and we write that down too. Every three months we check whether the sources have changed. The newest question stands first.
 
 The dates are those of the sources. The site opened on 16 December 2026. Everything up to version 0.17 was settled before that. Later changes carry their own date in the change log.
+
+### Do weak trials spoil the grade of good ones?
+
+A treatment lost a point as soon as more than half of the people were in weak trials, even if good trials found the same. So a new weak trial could lower a grade, although the good evidence was as strong as before.
+
+- `Dec 2025` **[IQWiG General Methods 8.0](https://www.iqwig.de/methoden/general-methods_version-8-0.pdf)**: look at the better trials first. Adding the others can make the conclusion stronger, not weaker. If the better trials alone show no significant effect, all trials count, and the weakest one sets how sure we can be (3.1.4).
+- `Oct 2026` **[GRADE Book](https://book.gradepro.org/guideline/risk-of-bias-randomized-trials)**: compare trials at low and at high risk of bias. If they agree, taking off a point is probably not right. But if there are few people, the comparison will hardly find a difference that is there.
+- `2025` **[Core GRADE, paper 4](https://doi.org/10.1136/bmj-2024-083864)**: no point is lost if good and poor trials agree. We read it earlier in December 2026 and could not open it again for this change.
+- `Aug 2022` **[Cochrane Handbook, chapter 7](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-07)**: one way is to rest the main result on the trials at low risk of bias. That the two kinds do not differ significantly does not show that there is no bias (7.6.2).
+- `Dec 2026` **[NICE guidelines manual, chapter 6](https://www.nice.org.uk/process/pmg20/chapter/reviewing-evidence)**: very weak trials may be left out, or their influence tested. Decide that beforehand.
+
+- `Our test` We computed all 654 grades of treatments that rest on at least one trial. 514 lose a point for risk of bias, and in 120 of these at least one trial is sounder. In only one of the 120 do the sounder trials have enough people of their own.
+- `What we chose` The point is not taken if the sounder trials would be enough alone (section 8).
+- `Turned down` Agreement as the only condition: 22 letters would rise, some because of a single sounder trial with as few as 13 people. Keeping the old rule: it was simpler, but it let weak trials lower a grade that good trials had earned.
+- `Weak point` We knew the result when we wrote the rule. The one letter that changes is close to the limit: without any one of three of its four sounder trials, it would be a C again. Makers paid for all four, and all four have some concerns, none a low risk of bias.
+- `Effect` Skin boosters for wrinkles go from C to B. No other letter changes.
 
 ### What if our numbers and the paper's own test disagree?
 

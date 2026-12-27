@@ -16,7 +16,7 @@ Randomized trials start with 4 points. Five checks can take points off. The resu
 
 | Check | Question | Takes 1 point off when… | Takes 2 points off when… |
 |---|---|---|---|
-| **Risk of bias** | Could the trials be misleading? | over half of the patients are in trials at high or unclear risk | most patients are in high-risk trials **and** the main outcome was judged without blinding |
+| **Risk of bias** | Could the trials be misleading? | over half of the patients are in trials at high or unclear risk, unless the sounder trials find the same and would be enough alone | most patients are in high-risk trials **and** the main outcome was judged without blinding, with the same exception |
 | **Inconsistency** | Do the trials contradict each other? | trials with at least a quarter of the patients contradict the overall result | never |
 | **Indirectness** | Do they answer this very question? | one of these is true: the main outcome is missing, the benefit was measured but nobody saw it, most patients were followed for too short a time, most patients are in trials that mixed causes | two or more of these are true |
 | **Imprecision** | Were there enough people? | fewer than 800 patients, or the interval includes "no effect" | fewer than 240 patients, or the interval includes both an important benefit and an important harm |

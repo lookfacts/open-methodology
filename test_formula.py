@@ -304,6 +304,57 @@ def test_risk_of_bias(doubtful, high, high_unblinded, points):
     assert formula.risk_of_bias(doubtful, high, high_unblinded) == points
 
 
+def test_doubtful_trials_cost_nothing_if_the_sounder_ones_are_enough():
+    assert formula.risk_of_bias(0.9, 0.6, 0.6, sounder_are_enough=True) == 0
+
+
+CLEAR = formula.Pooled(0.5, 0.3, 0.7, 0)
+
+
+@pytest.mark.parametrize(
+    ("changed", "expected"),
+    [
+        ({}, True),
+        ({"doubtful": None}, True),  # they say the same in words only
+        ({"sounder": []}, False),
+        ({"sounder": [formula.Pooled(0.5, -0.1, 1.1, 0)]}, False),  # not sure alone
+        ({"sounder": [CLEAR, formula.Pooled(0.3, -0.1, 0.7, 0)]}, False),  # one try
+        ({"sounder": [formula.Pooled(-0.5, -0.7, -0.3, 0)]}, False),  # the other side
+        ({"together": [formula.Pooled(0.5, -0.1, 1.1, 0)]}, False),
+        ({"doubtful": formula.Pooled(1.5, 1.3, 1.7, 0)}, False),  # far bigger effect
+        ({"points_off": {"imprecision": 1}}, False),  # too few people of their own
+        ({"points_off": {"indirectness": 1}}, False),  # hidden by the doubtful ones
+        (
+            {
+                "points_off": {"reporting_bias": 1},
+                "points_off_together": {"risk_of_bias": 1, "reporting_bias": 1},
+            },
+            True,  # both lose this point
+        ),
+        (
+            {"points_off_together": {"risk_of_bias": 1, "inconsistency": 1}},
+            False,
+        ),
+    ],
+)
+def test_sounder_suffice(changed, expected):
+    given = {
+        "sounder": [CLEAR],
+        "together": [formula.Pooled(0.6, 0.4, 0.8, 0)],
+        "doubtful": formula.Pooled(0.7, 0.4, 1.0, 0),
+        "points_off": {},
+        "points_off_together": {"risk_of_bias": 1},
+    }
+    assert formula.sounder_suffice(**(given | changed)) is expected
+
+
+def test_two_groups_differ_beyond_the_same_limit_as_single_trials():
+    # Errors of 0.1 each: I² is 50% when the difference is twice the error of one.
+    one = formula.Pooled(0, -0.196, 0.196, 0)
+    assert not formula.differ(one, formula.Pooled(0.199, 0.003, 0.395, 0))
+    assert formula.differ(one, formula.Pooled(0.201, 0.005, 0.397, 0))
+
+
 @pytest.mark.parametrize(("contradicting", "points"), [(0.24, 0), (0.25, 1)])
 def test_inconsistency(contradicting, points):
     assert formula.inconsistency(contradicting) == points
