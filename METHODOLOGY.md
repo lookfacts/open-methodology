@@ -51,7 +51,7 @@ A grade says **how sure we can be of the answer**.
 | **B · Moderate** | Moderate | The result is probably right. The size of the effect may still change. | "It probably helps." |
 | **C · Limited** | Low | The result may be right. New research could well change it. | "It may help." |
 | **D · Uncertain** | Very low | We have very little confidence in the result. | "We cannot tell yet." |
-| **No RCTs** | Not rated | No randomized controlled trial in people with this concern has compared it with placebo, a sham procedure or no treatment, or added it to another treatment. | "Nobody has tested it properly." |
+| **No fair test** | Not rated | No randomized controlled trial in people with this concern has compared it with placebo, a sham procedure or no treatment, or added it to another treatment. | "Nobody has tested it properly." |
 
 A grade answers the question "is there an effect?", not "is the effect large enough to matter?". Core GRADE calls this rating against the null. We chose it because we know of no study that measured the smallest change in hair count people notice, and we expect the same for many other concerns. A grade therefore never says that the effect is large.
 
@@ -73,7 +73,7 @@ A treatment with grade A and "no clear benefit" is one we are fairly sure **does
 **How the ranking is ordered:**
 1. **Evidence of benefit**: sorted by grade, then by size of effect.
 2. **May help, no clear benefit or harm**: sorted by grade.
-3. **Not properly tested**: grade D or No RCTs.
+3. **Not properly tested**: grade D or No fair test.
 
 ## 2b. When the evidence cannot tell: grey labels
 
@@ -81,7 +81,7 @@ Some research does not answer the question. We show it in grey, with a reason, s
 
 | Level | Grey label | When | What happens |
 |---|---|---|---|
-| Treatment or factor on a page | **Not properly tested** | Grade D or No RCTs. | Listed at the bottom of the ranking, in grey, apart from tested treatments. |
+| Treatment or factor on a page | **Not properly tested** | Grade D or No fair test. | Listed at the bottom of the ranking, in grey, apart from tested treatments. |
 | Single study | **Inconclusive** | The study cannot answer the question for any of these reasons: (1) it reports no result comparing the groups (or, for an observational study, no measure of the link); (2) its overall risk of bias is high; (3) a randomized trial had fewer than 20 patients in total. | Shown in grey in the list of studies, with the reason. It stays in the evidence: the downgrade rules in section 8 already weigh it. A study without usable numbers adds nothing to the effect size or the patient count. |
 | Study we could not classify | **Unclear fit** | After reading everything we can legally access, we still cannot tell whether the study meets our rules. A common case: only the abstract is available and it leaves out the design or the population. | Listed in grey under "Studies we could not classify", with the reason. Never used in a grade. Checked again at every search update. |
 
@@ -192,7 +192,7 @@ For each factor we answer two questions:
 **Supplements and natural products:** we include everything marketed or claimed to help hair, whether or not it works. This covers vitamins, minerals, amino acids, collagen, fatty acids, plant extracts, essential oils and multi-ingredient products. The grade then shows what the evidence supports.
 - **Search terms:** frozen before screening, like every other search.
 - **Products:** emerge from screening. Each substance found in an eligible study becomes a candidate.
-- **Popular products without a single trial:** listed as "No RCTs", so readers can see that nobody has tested them.
+- **Popular products without a single trial:** listed as "No fair test", so readers can see that nobody has tested them.
 
 ## 4. Finding studies
 
@@ -322,7 +322,7 @@ We do not add up points into a "quality score" per study.
 
 **Start:**
 - A body of randomized trials starts at **4 (A)**.
-- No randomized trials gives **No RCTs**.
+- No randomized trials gives **No fair test**.
 
 **Downgrades:** subtract points for each problem below. The result never goes below 1 (D).
 
@@ -405,7 +405,7 @@ The other four checks still look at all trials. If no point is taken for this re
 - **Patients for imprecision:** those in trials with usable numbers, and those covered by the rule on p limits above.
 - **Trials that mixed causes**, for example men and women, without separate results count for both causes. If they hold over half of the patients, that is one indirectness problem. A trial that we read for two problems, for example skin and nails, gives each problem only its own results. Having a cause in each of them does not make it a mix.
 - **Unpublished trials:** a registered trial without results lowers the grade only if it asks the same question. We judge each one and keep the reason.
-- **Trials we cannot read:** a published trial with neither an abstract nor a free copy is judged from its title. If it asks the graded question, the page says that it exists and that we have not read it. It never changes a grade. If it is the only trial of the question, we give no grade and do not say "No RCTs".
+- **Trials we cannot read:** a published trial with neither an abstract nor a free copy is judged from its title. If it asks the graded question, the page says that it exists and that we have not read it. It never changes a grade. If it is the only trial of the question, we give no grade and do not say "No fair test".
 - **Direction:** benefit or harm when the 95% interval excludes zero, also with the other values that we try for our assumptions and with the papers' own tests. Mixed when trials with at least a quarter of the patients contradict the overall result. Otherwise "may help" from 0.2 standard deviations on, and no clear benefit below that (section 2). If no trial gives usable numbers, the page says "Cannot tell yet" instead, because "no clear benefit" would sound like a tested result.
 
 **Where the thresholds come from:**
@@ -789,6 +789,18 @@ Until version 0.22 grade D was called "Very weak" and was orange-red. That looks
 - `What we chose` "Uncertain", in yellow. What the trials found stands before the letter, with "but not certain" at grade D.
 - `Turned down` Calling the grade "May help". It would be wrong for 30 of the 47, and Cochrane keeps "may" without a warning for low certainty, our grade C. Grey, because it already means that nobody has tested it properly.
 - `Effect` None on any letter. Only the name, the colour and the words changed.
+
+### What do we call a treatment that has no such trial?
+
+Until January 2027 the label was "No RCTs", short for "no randomized controlled trials". Few people outside research know the abbreviation, and it sounded as if nobody had studied the treatment at all.
+
+- `Jun 2024` **[James Lind Library, essay 1.2](https://www.jameslindlibrary.org/essays-essay/1-2-why-treatment-comparisons-are-essential/)**: many problems get better on their own, and placebo has effects too. So only a comparison can tell what a treatment does, and the comparison has to be fair.
+- `Jul 2026` **[Cochrane Handbook, chapter III](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-iii)**: if no study gives data on a result that matters, say so. "No evidence of an effect" is not "evidence of no effect".
+
+- `Our check` The label stood next to 1,088 of our grades. For 678 of them there are randomized trials of the same treatment and problem, but they compared it with something else, for example with another treatment.
+- `What we chose` "No fair test". The explanation next to it stays the same: no randomized trial has compared the treatment with placebo, a sham procedure or no treatment, or added it to another treatment.
+- `Turned down` "Not tested". It would be wrong for those 678. "No placebo trial", because a trial against no treatment counts too.
+- `Effect` None on any letter. Only the name changed.
 
 ### Who paid, if the paper does not say?
 

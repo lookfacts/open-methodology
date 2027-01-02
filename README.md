@@ -32,7 +32,7 @@ This table is a summary. The exact wording, the limits for yes/no outcomes and t
 | 3 | **B · Moderate** | The result is probably right. The size of the effect may still change. |
 | 2 | **C · Limited** | The result may be right. New research could well change it. |
 | 1 | **D · Uncertain** | We have very little confidence in the result. |
-| none | **No RCTs** | No randomized trial has compared it with placebo, a sham procedure or no treatment, or added it to another treatment. |
+| none | **No fair test** | No randomized trial has compared it with placebo, a sham procedure or no treatment, or added it to another treatment. |
 
 A person may override a grade only with a written reason, published next to the grade with their name.
 
@@ -41,7 +41,7 @@ A person may override a grade only with a written reason, published next to the 
 ```mermaid
 flowchart TD
     Q["One question:<br/>one treatment, one cause, one comparison"] --> T{"Any randomized<br/>trials?"}
-    T -- no --> N["No RCTs"]
+    T -- no --> N["No fair test"]
     T -- yes --> S["Start with 4 points"]
     S --> B["Risk of bias: 0, −1 or −2"]
     B --> C["Inconsistency: 0 or −1"]
